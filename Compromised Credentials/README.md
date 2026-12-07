@@ -4,7 +4,7 @@
 
 Investigate suspicious Windows logons reported by an employee. Use Security and Sysmon records to identify failed logons, check for a later success, and determine which service was involved.
 
-![INE overview and lab environment](images/lab-overview-environment.png)
+![INE lab marked Completed, with the overview and lab environment](images/lab-completion.png)
 
 ## 2. Lab Environment
 
