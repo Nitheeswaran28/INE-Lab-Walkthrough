@@ -60,3 +60,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 52 | Automating Windows Local Enumeration | Windows, WinRM, host inventory, PowerShell | [Walkthrough](Automating%20Windows%20Local%20Enumeration/) |
 | 53 | Using MITRE ATT&CK for Adversary Analysis | ATT&CK Navigator, Windows, APT28, APT41 | [Walkthrough](Using%20MITRE%20ATT%26CK%20for%20Adversary%20Analysis/) |
 | 54 | Responding to Malicious Script Execution | WinRM, Sysmon, PowerShell, incident response | [Walkthrough](Responding%20to%20Malicious%20Script%20Execution/) |
+| 55 | Investigating Malware Infection | BrowsingHistoryView, Sysmon, malware delivery, incident response | [Walkthrough](Investigating%20Malware%20Infection/) |
