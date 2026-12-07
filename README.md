@@ -65,3 +65,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 57 | Windows: NTLM Hash Cracking | Windows, NTLM, credential exposure, incident response | [Walkthrough](Windows%20-%20NTLM%20Hash%20Cracking/) |
 | 58 | Transferring Files To Windows Targets | Windows, HTTP, Certutil, file transfer telemetry | [Walkthrough](Transferring%20Files%20To%20Windows%20Targets/) |
 | 59 | Intro to EyeWitness | EyeWitness, web inventory, screenshots, HTML reports | [Walkthrough](Intro%20to%20EyeWitness/) |
+| 60 | SNMP Recon: Basics | UDP 161, SNMPv2c, process and interface inventory | [Walkthrough](SNMP%20Recon%20-%20Basics/) |
