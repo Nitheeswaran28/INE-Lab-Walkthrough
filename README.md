@@ -56,3 +56,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 48 | Windows Event Log Analysis for IR | wevtutil, EvtxECmd, Timeline Explorer, Chainsaw, Sigma | [Walkthrough](Windows%20Event%20Log%20Analysis%20for%20IR/) |
 | 49 | Monitoring Windows Task Scheduler | Wazuh, Sysmon, scheduled tasks, persistence detection | [Walkthrough](Monitoring%20Windows%20Task%20Scheduler/) |
 | 50 | Network Intrusion Analysis | Wireshark, FTP, packet capture, incident response | [Walkthrough](Network%20Intrusion%20Analysis/) |
+| 51 | Process Forensics | Ubuntu, netstat, procfs, process evidence, SHA-1 | [Walkthrough](Process%20Forensics/) |
