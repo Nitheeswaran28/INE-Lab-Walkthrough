@@ -69,3 +69,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 61 | SNMP Recon: Basics II | SNMPv2c, software inventory, system identity, access permissions | [Walkthrough](SNMP%20Recon%20-%20Basics%20II/) |
 | 62 | Radius Recon: Dictionary Attacks | RADIUS, authentication, shared secrets, credential exposure | [Walkthrough](Radius%20Recon%20-%20Dictionary%20Attacks/) |
 | 63 | Squid Recon: Dictionary Attack | Squid, Apache, proxy authentication, destination access | [Walkthrough](Squid%20Recon%20-%20Dictionary%20Attack/) |
+| 64 | Service Discovery and Fingerprinting with Nmap | Nmap, service inventory, OS fingerprinting, XML | [Walkthrough](Service%20Discovery%20and%20Fingerprinting%20with%20Nmap/) |
