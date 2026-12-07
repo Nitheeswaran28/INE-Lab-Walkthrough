@@ -49,3 +49,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 41 | PCAP Analysis With Zeek | Zeek, jq, packet captures, network forensics | [Walkthrough](PCAP%20Analysis%20With%20Zeek/) |
 | 42 | SOC-1: Investigating Suspicious Firewall Modification | Splunk, Windows Firewall, SMB, Sysmon, TheHive | [Walkthrough](SOC-1%20-%20Investigating%20Suspicious%20Firewall%20Modification/) |
 | 43 | SOC-1: Analyzing Unusual Web Traffic | Splunk, Apache access logs, web shell triage, TheHive | [Walkthrough](SOC-1%20-%20Analyzing%20Unusual%20Web%20Traffic/) |
+| 44 | SOC-1: Analyzing Unusual PowerShell Execution | Kibana, PowerShell script block logging, Sysmon, TheHive | [Walkthrough](SOC-1%20-%20Analyzing%20Unusual%20PowerShell%20Execution/) |
