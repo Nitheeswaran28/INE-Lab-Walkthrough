@@ -55,3 +55,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 47 | SOC-1: Scanning for IOCs | LOKI, Windows, YARA, TheHive | [Walkthrough](SOC-1%20-%20Scanning%20for%20IOCs/) |
 | 48 | Windows Event Log Analysis for IR | wevtutil, EvtxECmd, Timeline Explorer, Chainsaw, Sigma | [Walkthrough](Windows%20Event%20Log%20Analysis%20for%20IR/) |
 | 49 | Monitoring Windows Task Scheduler | Wazuh, Sysmon, scheduled tasks, persistence detection | [Walkthrough](Monitoring%20Windows%20Task%20Scheduler/) |
+| 50 | Network Intrusion Analysis | Wireshark, FTP, packet capture, incident response | [Walkthrough](Network%20Intrusion%20Analysis/) |
