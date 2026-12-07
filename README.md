@@ -57,3 +57,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 49 | Monitoring Windows Task Scheduler | Wazuh, Sysmon, scheduled tasks, persistence detection | [Walkthrough](Monitoring%20Windows%20Task%20Scheduler/) |
 | 50 | Network Intrusion Analysis | Wireshark, FTP, packet capture, incident response | [Walkthrough](Network%20Intrusion%20Analysis/) |
 | 51 | Process Forensics | Ubuntu, netstat, procfs, process evidence, SHA-1 | [Walkthrough](Process%20Forensics/) |
+| 52 | Automating Windows Local Enumeration | Windows, WinRM, host inventory, PowerShell | [Walkthrough](Automating%20Windows%20Local%20Enumeration/) |
