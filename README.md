@@ -71,3 +71,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 63 | Squid Recon: Dictionary Attack | Squid, Apache, proxy authentication, destination access | [Walkthrough](Squid%20Recon%20-%20Dictionary%20Attack/) |
 | 64 | Service Discovery and Fingerprinting with Nmap | Nmap, service inventory, OS fingerprinting, XML | [Walkthrough](Service%20Discovery%20and%20Fingerprinting%20with%20Nmap/) |
 | 65 | Wireshark: Packet Captures Analysis & Files Extraction | Wireshark, PCAP, HTTP, object extraction | [Walkthrough](Wireshark%20-%20Packet%20Captures%20Analysis%20%26%20Files%20Extraction/) |
+| 66 | Investigating Network Scans | Wireshark, TCP connect, SYN scan, idle scan, packet attribution | [Walkthrough](Investigating%20Network%20Scans/) |
