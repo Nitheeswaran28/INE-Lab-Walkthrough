@@ -64,3 +64,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 56 | Enumerating Processes and Services | Windows, process inventory, services, scheduled tasks | [Walkthrough](Enumerating%20Processes%20and%20Services/) |
 | 57 | Windows: NTLM Hash Cracking | Windows, NTLM, credential exposure, incident response | [Walkthrough](Windows%20-%20NTLM%20Hash%20Cracking/) |
 | 58 | Transferring Files To Windows Targets | Windows, HTTP, Certutil, file transfer telemetry | [Walkthrough](Transferring%20Files%20To%20Windows%20Targets/) |
+| 59 | Intro to EyeWitness | EyeWitness, web inventory, screenshots, HTML reports | [Walkthrough](Intro%20to%20EyeWitness/) |
