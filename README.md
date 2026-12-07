@@ -62,3 +62,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 54 | Responding to Malicious Script Execution | WinRM, Sysmon, PowerShell, incident response | [Walkthrough](Responding%20to%20Malicious%20Script%20Execution/) |
 | 55 | Investigating Malware Infection | BrowsingHistoryView, Sysmon, malware delivery, incident response | [Walkthrough](Investigating%20Malware%20Infection/) |
 | 56 | Enumerating Processes and Services | Windows, process inventory, services, scheduled tasks | [Walkthrough](Enumerating%20Processes%20and%20Services/) |
+| 57 | Windows: NTLM Hash Cracking | Windows, NTLM, credential exposure, incident response | [Walkthrough](Windows%20-%20NTLM%20Hash%20Cracking/) |
