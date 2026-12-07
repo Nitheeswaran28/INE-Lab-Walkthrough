@@ -52,3 +52,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 44 | SOC-1: Analyzing Unusual PowerShell Execution | Kibana, PowerShell script block logging, Sysmon, TheHive | [Walkthrough](SOC-1%20-%20Analyzing%20Unusual%20PowerShell%20Execution/) |
 | 45 | Malware Fundamentals | Static malware analysis, HxD, BinText, PE Tree, LockBit 2.0 | [Walkthrough](Malware%20Fundamentals/) |
 | 46 | SOC-1: Detecting Malware | Wazuh, file integrity monitoring, Sysmon, WannaCry, TheHive | [Walkthrough](SOC-1%20-%20Detecting%20Malware/) |
+| 47 | SOC-1: Scanning for IOCs | LOKI, Windows, YARA, TheHive | [Walkthrough](SOC-1%20-%20Scanning%20for%20IOCs/) |
