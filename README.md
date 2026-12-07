@@ -53,3 +53,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 45 | Malware Fundamentals | Static malware analysis, HxD, BinText, PE Tree, LockBit 2.0 | [Walkthrough](Malware%20Fundamentals/) |
 | 46 | SOC-1: Detecting Malware | Wazuh, file integrity monitoring, Sysmon, WannaCry, TheHive | [Walkthrough](SOC-1%20-%20Detecting%20Malware/) |
 | 47 | SOC-1: Scanning for IOCs | LOKI, Windows, YARA, TheHive | [Walkthrough](SOC-1%20-%20Scanning%20for%20IOCs/) |
+| 48 | Windows Event Log Analysis for IR | wevtutil, EvtxECmd, Timeline Explorer, Chainsaw, Sigma | [Walkthrough](Windows%20Event%20Log%20Analysis%20for%20IR/) |
