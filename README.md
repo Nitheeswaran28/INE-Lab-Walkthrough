@@ -95,3 +95,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 87 | Updating Git Repos | Git, credential exposure, deployment integrity, API security | [Walkthrough](Updating%20Git%20Repos/) |
 | 88 | Subversion Fundamentals | SVN, revision history, Django settings, SQLite | [Walkthrough](Subversion%20Fundamentals/) |
 | 89 | Server-Side Subversion | SVN, Apache webroot, credential exposure, revision history | [Walkthrough](Server-Side%20Subversion/) |
+| 90 | Recovering Single Files via Subversion | SVN working-copy metadata, SQLite, file exposure | [Walkthrough](Recovering%20Single%20Files%20via%20Subversion/) |
