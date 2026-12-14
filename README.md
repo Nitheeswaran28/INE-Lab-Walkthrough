@@ -85,3 +85,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 77 | Editing Gone Wrong | Linux, sudo policy, setuid, privilege auditing | [Walkthrough](Editing%20Gone%20Wrong/) |
 | 78 | Linux Privilege Escalation | Restricted shells, sudo delegation, chroot isolation | [Walkthrough](Linux%20Privilege%20Escalation/) |
 | 79 | Windows Privilege Escalation | UAC, Windows service permissions, DLL loading, Process Monitor | [Walkthrough](Windows%20Privilege%20Escalation/) |
+| 80 | Network Pivoting (Windows) | SSH, MySQL, RDP, network segmentation | [Walkthrough](Network%20Pivoting%20%28Windows%29/) |
