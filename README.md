@@ -115,3 +115,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 107 | Using FortiAnalyzer | Device groups, log retention, log rollover, traffic filtering | [Walkthrough](Using%20FortiAnalyzer/) |
 | 108 | Integrating FortiAnalyzer | FortiGate, real-time logging, API access, log ingestion | [Walkthrough](Integrating%20FortiAnalyzer/) |
 | 109 | Using FortiManager | FortiGate zones, normalized interfaces, policy packages, traffic logging | [Walkthrough](Using%20FortiManager/) |
+| 110 | Integrating FortiGate | FortiManager, online discovery, policy import, object conflicts | [Walkthrough](Integrating%20FortiGate/) |
