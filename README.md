@@ -106,3 +106,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 98 | Windows: PrivescCheck | Windows configuration audit, WinLogon, credential exposure | [Walkthrough](Windows%20-%20PrivescCheck/) |
 | 99 | Maintaining Access: Persistence Service | Windows services, persistence detection, reboot correlation | [Walkthrough](Maintaining%20Access%20-%20Persistence%20Service/) |
 | 100 | T1168: Local Job Scheduling | Linux cron, persistence detection, HTTP file exposure | [Walkthrough](T1168%20-%20Local%20Job%20Scheduling/) |
+| 101 | Discovery and Enumeration | HTTP methods, anonymous FTP, PJL, service inventory | [Walkthrough](Discovery%20and%20Enumeration/) |
