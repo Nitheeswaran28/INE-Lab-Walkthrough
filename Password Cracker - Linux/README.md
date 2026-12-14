@@ -32,6 +32,10 @@ flowchart LR
 
 The supplied scan identified ProFTPD 1.3.3c on port 21. The solution reports that the lab installation was backdoored. In an investigation, record the host, port, and version, then verify the installed package and its provenance.
 
+The supplied recording shows the FTP service result at **00:20**. The address in the frame belongs to the recorded lab instance.
+
+![Nmap output from the recording showing ProFTPD 1.3.3c on TCP 21](images/video-ftp-service-0020.png)
+
 ### T2. Review the reported credential exposure
 
 The solution reports that the FTP compromise was followed by collection of Linux account hashes. Correlate FTP requests with any available process execution and file-access records to assess how far the activity reached.
