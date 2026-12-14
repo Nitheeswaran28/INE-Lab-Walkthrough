@@ -1,0 +1,48 @@
+# Using FortiManager
+
+## Lab Overview
+
+Prepare FG1 for centralized policy management, map its local zones to FortiManager interfaces, and install an outbound policy package that logs web traffic and denied sessions.
+
+![INE lab overview](images/lab-overview.png)
+
+## 1. Initialize FG1
+
+Wait for the lab's initial reset and boot to finish. Sign in with the lab-provided setup details and set the hostname to **FG1**. Use the supplied topology to configure the interface addresses. Add `port2` to **INSIDE**, add `port3` to **OUTSIDE**, and configure a default route via R1's address on the outside subnet. Verify that FG1 can reach R1 and FortiManager before installing policy.
+
+[Shared FortiGate interface frame](../Configuring%20Antivirus/images/fortigate-interfaces.png)
+
+## 2. Map the zones
+
+In FortiManager, select FG1's ADOM and confirm that FG1 and its current configuration are present in **Device Manager**. Under **Policy & Objects > Normalized Interface**, create or review the following per-device mappings.
+
+| FortiManager interface | FG1 zone | Member |
+| --- | --- | --- |
+| `FM_INSIDE` | `INSIDE` | `port2` |
+| `FM_OUTSIDE` | `OUTSIDE` | `port3` |
+
+Open **Normalized Interface Preview** for FG1 to verify both mappings. [Fortinet interface normalization](https://docs.fortinet.com/document/fortimanager/6.4.0/new-features/837461)
+
+## 3. Build the outbound policy package
+
+For traffic from `FM_INSIDE` to `FM_OUTSIDE`, install the following rules in order. Apply source NAT on the allow rule if required by the lab's return routing.
+
+| Order | Services | Action | Logging |
+| --- | --- | --- | --- |
+| 1 | DNS, HTTP, HTTPS | Accept | Log all allowed sessions |
+| 2 | All remaining services | Deny | Log denied traffic |
+
+Check for an earlier broad allow that would bypass the intended service restrictions. FortiGate traffic logs provide session records for policy validation.
+
+## 4. Preview, install, and verify
+
+1. Open **Install Wizard**, choose **Install Policy Package & Device Settings**, and select the package and FG1.
+2. Review the preview for interface, route, policy order, and logging changes. Install and confirm the result.
+3. If validation identifies the lab's `vpn certificate ca` object as the blocker, check its references and remove the unused object from the lab package, then preview again.
+4. From KaliPC, test DNS and HTTP/HTTPS access and generate outbound traffic using a service outside the allow list. In FG1 traffic logs, verify that allowed web sessions hit the accept rule and the other test traffic hits the logged deny rule.
+
+[Fortinet policy package and device settings installation](https://docs.fortinet.com/document/fortimanager/7.6.3/administration-guide/153046/installing-policy-packages-and-device-settings)
+
+## Source Notes
+
+Both supplied MP4s match the previously reviewed FortiGate setup recording by SHA-256. This entry reuses its interface frame. The configuration steps come from the lab screenshots and Fortinet documentation. The full recordings and screenshots containing lab credentials were omitted. The installation and traffic tests were documented but not run on the appliances.
