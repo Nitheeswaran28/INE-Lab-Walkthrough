@@ -1,0 +1,76 @@
+# DNS Record Manipulation
+
+## 1. Lab Overview
+
+Investigate a DNS server that accepted updates from unauthorized clients. Compare read-only DNS answers before and after the changes reported in the lab.
+
+![INE lab overview](images/lab-overview.png)
+
+## 2. Lab Environment
+
+The lab provides a Kali workstation and a DNS server at `192.X.Y.3`. The exercise uses the lab copy of `witrap.com`. Use the assigned lab resolver for the checks below.
+
+## 3. Workflow Diagram
+
+```mermaid
+flowchart LR
+    A[Record baseline DNS answers] --> B[Review reported record changes]
+    B --> C[Compare authoritative answers and update logs]
+```
+
+## 4. Tools Used
+
+**dig** queries the DNS records. The PDF uses **nsupdate** in the simulation to demonstrate dynamic update behavior.
+
+## 5. Task-by-Task Walkthrough
+
+### T1. Establish the baseline
+
+The PDF reports port 53 open and shows these read-only queries.
+
+```bash
+dig A witrap.com +noall +answer
+dig TXT witrap.com +noall +answer
+```
+
+Record the answer, TTL, resolver, and time so you can compare them with later results.
+
+### T2. Review the A and TXT changes
+
+The solution reports that the zone's A record was redirected to the Kali address and that its TXT content was replaced. Check the authoritative answers and update logs to determine which change the server accepted and when.
+
+### T3. Review the subdomain and prerequisite behavior
+
+The solution reports creation, modification, and deletion of a subdomain A record. It also shows an update rejected after its record-existence prerequisite failed. In the creation example, the PDF's command and narrative use different subdomain names. Verify the queried name against the update logs or zone history before treating the creation as confirmed.
+
+## 6. Key Concepts
+
+- An **A record** maps a name to an IPv4 address. A **TXT record** stores text.
+- A **prerequisite** checks record state before an update. **Update authorization** determines who may submit the change.
+- **TTL** affects how long resolvers can serve a cached answer after a change.
+
+## 7. SOC / Real-World Relevance
+
+Compare records with the approved zone state and audit dynamic update permissions. Correlate unexpected changes with request logs, then verify restored records directly against the authoritative server.
+
+## 8. Quick Reference
+
+| Evidence | What to record |
+| --- | --- |
+| Baseline A and TXT answers | Value, TTL, resolver, and time |
+| Dynamic update | Request source, affected name, and server outcome |
+| Prerequisite failure | Required state and observed record state |
+
+## 9. Common Mistakes & Troubleshooting
+
+- **Resolvers disagree.** Compare their answers with the authoritative server and account for cache TTL.
+- **No answer appears.** Check the record type, queried name, and full response status before concluding the record is absent.
+- **An update was rejected.** Review both authorization and prerequisite errors.
+
+## 10. Conclusion
+
+The lab shows how overly broad update permissions can affect DNS integrity.
+
+Baseline answers and update logs help establish what changed.
+
+[Source notes](lab-source.md)
