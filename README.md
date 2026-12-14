@@ -73,3 +73,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 65 | Wireshark: Packet Captures Analysis & Files Extraction | Wireshark, PCAP, HTTP, object extraction | [Walkthrough](Wireshark%20-%20Packet%20Captures%20Analysis%20%26%20Files%20Extraction/) |
 | 66 | Investigating Network Scans | Wireshark, TCP connect, SYN scan, idle scan, packet attribution | [Walkthrough](Investigating%20Network%20Scans/) |
 | 67 | Investigating Network Attacks | Wireshark, ARP, DHCP, SYN flooding, incident response | [Walkthrough](Investigating%20Network%20Attacks/) |
+| 68 | Automating Linux Local Enumeration | Linux, LinEnum, host inventory, incident response | [Walkthrough](Automating%20Linux%20Local%20Enumeration/) |
