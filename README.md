@@ -99,3 +99,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 91 | Updating a SVN Repo | SVN, working copies, commits, revision diffs | [Walkthrough](Updating%20a%20SVN%20Repo/) |
 | 92 | Subversion Repo Mirroring | SVN, Apache webroot, pristine copies, SQLite | [Walkthrough](Subversion%20Repo%20Mirroring/) |
 | 93 | Radius Recon: Basics | RADIUS, UDP, authentication, accounting | [Walkthrough](Radius%20Recon%20-%20Basics/) |
+| 94 | TFTP Recon: Basics | TFTP, UDP, packet tracing, file transfers | [Walkthrough](TFTP%20Recon%20-%20Basics/) |
