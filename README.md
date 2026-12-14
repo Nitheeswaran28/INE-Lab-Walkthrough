@@ -84,3 +84,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 76 | Permissions Matter! | Linux, file permissions, authentication file auditing | [Walkthrough](Permissions%20Matter%21/) |
 | 77 | Editing Gone Wrong | Linux, sudo policy, setuid, privilege auditing | [Walkthrough](Editing%20Gone%20Wrong/) |
 | 78 | Linux Privilege Escalation | Restricted shells, sudo delegation, chroot isolation | [Walkthrough](Linux%20Privilege%20Escalation/) |
+| 79 | Windows Privilege Escalation | UAC, Windows service permissions, DLL loading, Process Monitor | [Walkthrough](Windows%20Privilege%20Escalation/) |
