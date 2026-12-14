@@ -80,3 +80,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 72 | Setting Up A Web Server With Python | Python, HTTP, Kali, Firefox | [Walkthrough](Setting%20Up%20A%20Web%20Server%20With%20Python/) |
 | 73 | Pivoting | Network segmentation, HTTP service fingerprinting, incident response | [Walkthrough](Pivoting/) |
 | 74 | Maintaining Access I | SSH, public-key authentication, credential revocation | [Walkthrough](Maintaining%20Access%20I/) |
+| 75 | Maintaining Access: RDP | Windows, Remote Desktop, account and group changes | [Walkthrough](Maintaining%20Access%20-%20RDP/) |
