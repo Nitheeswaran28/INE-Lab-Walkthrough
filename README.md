@@ -104,3 +104,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 96 | NTP Recon: Basics | NTP, UDP 123, clock queries, peer associations | [Walkthrough](NTP%20Recon%20-%20Basics/) |
 | 97 | Squid Recon: Basics | Squid, HTTP proxy, authentication, destination rules | [Walkthrough](Squid%20Recon%20-%20Basics/) |
 | 98 | Windows: PrivescCheck | Windows configuration audit, WinLogon, credential exposure | [Walkthrough](Windows%20-%20PrivescCheck/) |
+| 99 | Maintaining Access: Persistence Service | Windows services, persistence detection, reboot correlation | [Walkthrough](Maintaining%20Access%20-%20Persistence%20Service/) |
