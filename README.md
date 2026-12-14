@@ -75,3 +75,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 67 | Investigating Network Attacks | Wireshark, ARP, DHCP, SYN flooding, incident response | [Walkthrough](Investigating%20Network%20Attacks/) |
 | 68 | Automating Linux Local Enumeration | Linux, LinEnum, host inventory, incident response | [Walkthrough](Automating%20Linux%20Local%20Enumeration/) |
 | 69 | Enumerating Processes and Cron Jobs | Linux, process inventory, cron, FTP | [Walkthrough](Enumerating%20Processes%20and%20Cron%20Jobs/) |
+| 70 | Password Cracker: Linux | Linux, ProFTPD, password hashes, credential exposure | [Walkthrough](Password%20Cracker%20-%20Linux/) |
