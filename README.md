@@ -101,3 +101,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 93 | Radius Recon: Basics | RADIUS, UDP, authentication, accounting | [Walkthrough](Radius%20Recon%20-%20Basics/) |
 | 94 | TFTP Recon: Basics | TFTP, UDP, packet tracing, file transfers | [Walkthrough](TFTP%20Recon%20-%20Basics/) |
 | 95 | Finger Recon: Basics | Finger, account profiles, information exposure | [Walkthrough](Finger%20Recon%20-%20Basics/) |
+| 96 | NTP Recon: Basics | NTP, UDP 123, clock queries, peer associations | [Walkthrough](NTP%20Recon%20-%20Basics/) |
