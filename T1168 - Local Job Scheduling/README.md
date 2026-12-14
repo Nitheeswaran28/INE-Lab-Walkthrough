@@ -1,0 +1,43 @@
+# T1168: Local Job Scheduling
+
+## Lab Overview
+
+Investigate how a user-owned cron job exposed files over HTTP after the user's SSH password changed. The title preserves the identifier shown in the INE lab.
+
+![INE lab overview](images/lab-overview.png)
+
+## Lab Environment
+
+INE provides a Kali GUI and a Linux host at `demo.ine.local`. The supplied solution starts with a standard-user SSH session and confirms that cron is running. The lab's trigger changes the account password, restarts SSH, and places a flag in the user's home directory.
+
+## Investigation Walkthrough
+
+### 1. Establish the baseline
+
+The source reports that SSH was reachable and cron was running before the trigger. From an authorized session, review the process tree, the current user's scheduled jobs, and listening TCP sockets.
+
+```bash
+ps -ef
+crontab -l
+ss -ltnp
+```
+
+For a system-wide investigation, use an authorized administrator session to inspect other users' crontabs and the system cron configuration. Ordinary users may have limited visibility into socket ownership.
+
+### 2. Correlate the job with the listener
+
+The source describes a user-owned cron entry that started a Python HTTP server serving the user's home directory. After SSH restarted, the source observed TCP port **8000** and retrieved the newly created flag over HTTP.
+
+Compare the cron entry and scheduler logs with the Python process, the TCP listener, and any HTTP access records. Record the job owner, process working directory, and affected files to establish the scope of exposure.
+
+### 3. Verify remediation
+
+Preserve the scheduled entry and relevant logs before removing the unauthorized job and stopping its process through an approved response procedure. Check that the listener is gone and remains absent after the job's next scheduled interval. Review what files were served and whether any exposed credentials need rotation.
+
+## Reported Flag
+
+`79969e32981f722464fde4ce7f208883`
+
+## Source Notes
+
+Based on the supplied INE walkthrough and screenshots. The lab entry uses read-only inspection commands and records the reported outcome. It omits the cron installation instructions and the task screenshot containing the initial lab password.
