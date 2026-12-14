@@ -74,3 +74,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 66 | Investigating Network Scans | Wireshark, TCP connect, SYN scan, idle scan, packet attribution | [Walkthrough](Investigating%20Network%20Scans/) |
 | 67 | Investigating Network Attacks | Wireshark, ARP, DHCP, SYN flooding, incident response | [Walkthrough](Investigating%20Network%20Attacks/) |
 | 68 | Automating Linux Local Enumeration | Linux, LinEnum, host inventory, incident response | [Walkthrough](Automating%20Linux%20Local%20Enumeration/) |
+| 69 | Enumerating Processes and Cron Jobs | Linux, process inventory, cron, FTP | [Walkthrough](Enumerating%20Processes%20and%20Cron%20Jobs/) |
