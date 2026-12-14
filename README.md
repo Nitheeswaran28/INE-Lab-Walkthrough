@@ -91,3 +91,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 83 | DNS Record Manipulation | DNS, dig, dynamic updates, record integrity | [Walkthrough](DNS%20Record%20Manipulation/) |
 | 84 | Git Basics | Git, branches, commit history, detached HEAD, remotes | [Walkthrough](Git%20Basics/) |
 | 85 | Manual Git Repo Recovery | Apache, Git metadata, reflogs, repository exposure | [Walkthrough](Manual%20Git%20Repo%20Recovery/) |
+| 86 | Git Repo Mirroring | Git history, Apache deployment, SQLite, secret exposure | [Walkthrough](Git%20Repo%20Mirroring/) |
