@@ -109,3 +109,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 101 | Discovery and Enumeration | HTTP methods, anonymous FTP, PJL, service inventory | [Walkthrough](Discovery%20and%20Enumeration/) |
 | 102 | Post Exploitation on Windows | Windows incident investigation, BitLocker, credential exposure, FTP | [Walkthrough](Post%20Exploitation%20on%20Windows/) |
 | 103 | Malware Analysis: Trojan | REMnux, PDF static analysis, Base64, PowerShell indicators | [Walkthrough](Malware%20Analysis%20-%20Trojan/) |
+| 104 | Configuring Antivirus | FortiGate, HTTP and email inspection, outbound policy | [Walkthrough](Configuring%20Antivirus/) |
