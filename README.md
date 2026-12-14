@@ -76,3 +76,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 68 | Automating Linux Local Enumeration | Linux, LinEnum, host inventory, incident response | [Walkthrough](Automating%20Linux%20Local%20Enumeration/) |
 | 69 | Enumerating Processes and Cron Jobs | Linux, process inventory, cron, FTP | [Walkthrough](Enumerating%20Processes%20and%20Cron%20Jobs/) |
 | 70 | Password Cracker: Linux | Linux, ProFTPD, password hashes, credential exposure | [Walkthrough](Password%20Cracker%20-%20Linux/) |
+| 71 | Transferring Files To Linux Targets | Linux, Samba, HTTP, Wget, file transfer evidence | [Walkthrough](Transferring%20Files%20To%20Linux%20Targets/) |
