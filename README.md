@@ -98,3 +98,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 90 | Recovering Single Files via Subversion | SVN working-copy metadata, SQLite, file exposure | [Walkthrough](Recovering%20Single%20Files%20via%20Subversion/) |
 | 91 | Updating a SVN Repo | SVN, working copies, commits, revision diffs | [Walkthrough](Updating%20a%20SVN%20Repo/) |
 | 92 | Subversion Repo Mirroring | SVN, Apache webroot, pristine copies, SQLite | [Walkthrough](Subversion%20Repo%20Mirroring/) |
+| 93 | Radius Recon: Basics | RADIUS, UDP, authentication, accounting | [Walkthrough](Radius%20Recon%20-%20Basics/) |
