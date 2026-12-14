@@ -82,3 +82,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 74 | Maintaining Access I | SSH, public-key authentication, credential revocation | [Walkthrough](Maintaining%20Access%20I/) |
 | 75 | Maintaining Access: RDP | Windows, Remote Desktop, account and group changes | [Walkthrough](Maintaining%20Access%20-%20RDP/) |
 | 76 | Permissions Matter! | Linux, file permissions, authentication file auditing | [Walkthrough](Permissions%20Matter%21/) |
+| 77 | Editing Gone Wrong | Linux, sudo policy, setuid, privilege auditing | [Walkthrough](Editing%20Gone%20Wrong/) |
