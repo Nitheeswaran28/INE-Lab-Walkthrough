@@ -34,6 +34,10 @@ The notes report that the host was reachable and that the scan identified an ope
 
 The solution reports that a password change and SSH restart terminated the existing session. A later login using public-key authentication succeeded for the same account. Check authentication logs for the method, account, timestamp, source address, and key fingerprint where available.
 
+The recording shows the remote host closing the SSH connection at **00:55**.
+
+![SSH connection closed by remote host at 00:55](images/video-ssh-disconnect-0055.png)
+
 ### T3. Scope the credential exposure
 
 Review the account's approved SSH keys and compare observed fingerprints with that inventory. If a private key may have been copied, coordinate revocation of the corresponding public key and check other systems that trust it. Verify that the revoked key is rejected, then review existing sessions separately.
