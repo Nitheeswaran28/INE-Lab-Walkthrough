@@ -94,3 +94,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 86 | Git Repo Mirroring | Git history, Apache deployment, SQLite, secret exposure | [Walkthrough](Git%20Repo%20Mirroring/) |
 | 87 | Updating Git Repos | Git, credential exposure, deployment integrity, API security | [Walkthrough](Updating%20Git%20Repos/) |
 | 88 | Subversion Fundamentals | SVN, revision history, Django settings, SQLite | [Walkthrough](Subversion%20Fundamentals/) |
+| 89 | Server-Side Subversion | SVN, Apache webroot, credential exposure, revision history | [Walkthrough](Server-Side%20Subversion/) |
