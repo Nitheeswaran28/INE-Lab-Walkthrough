@@ -111,3 +111,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 103 | Malware Analysis: Trojan | REMnux, PDF static analysis, Base64, PowerShell indicators | [Walkthrough](Malware%20Analysis%20-%20Trojan/) |
 | 104 | Configuring Antivirus | FortiGate, HTTP and email inspection, outbound policy | [Walkthrough](Configuring%20Antivirus/) |
 | 105 | Enabling User Authentication | FortiGate, captive portal, identity-based policies, DNS exemption | [Walkthrough](Enabling%20User%20Authentication/) |
+| 106 | Implementing SSL VPN | FortiGate, FortiClient, certificates, split tunneling | [Walkthrough](Implementing%20SSL%20VPN/) |
