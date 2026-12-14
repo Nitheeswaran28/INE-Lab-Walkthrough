@@ -89,3 +89,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 81 | Network Pivoting (Linux Web Server) | Apache, CMS Made Simple, MySQL, network segmentation | [Walkthrough](Network%20Pivoting%20%28Linux%20Web%20Server%29/) |
 | 82 | DNS Wildcard Entries | DNS, dnsenum, wildcard records, CNAME and A records | [Walkthrough](DNS%20Wildcard%20Entries/) |
 | 83 | DNS Record Manipulation | DNS, dig, dynamic updates, record integrity | [Walkthrough](DNS%20Record%20Manipulation/) |
+| 84 | Git Basics | Git, branches, commit history, detached HEAD, remotes | [Walkthrough](Git%20Basics/) |
