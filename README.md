@@ -78,3 +78,4 @@ Beginner-friendly walkthroughs for the INE cybersecurity labs I complete. Each l
 | 70 | Password Cracker: Linux | Linux, ProFTPD, password hashes, credential exposure | [Walkthrough](Password%20Cracker%20-%20Linux/) |
 | 71 | Transferring Files To Linux Targets | Linux, Samba, HTTP, Wget, file transfer evidence | [Walkthrough](Transferring%20Files%20To%20Linux%20Targets/) |
 | 72 | Setting Up A Web Server With Python | Python, HTTP, Kali, Firefox | [Walkthrough](Setting%20Up%20A%20Web%20Server%20With%20Python/) |
+| 73 | Pivoting | Network segmentation, HTTP service fingerprinting, incident response | [Walkthrough](Pivoting/) |
