@@ -39,6 +39,12 @@ The notes identify `mysqld` listening on loopback at TCP **3306**. It did not ap
 
 The notes report an active `mstsc.exe` session under Administrator on the first host, exposure of credentials associated with the second host, and a successful RDP logon to `demo2.ine.local`. Compare the first host's outbound connections with the second host's logon records to assess whether the events belong to the same sequence.
 
+### Reconstruct the RDP path from logs
+
+1. Record what the initial client could reach directly and which activity originated from the first Windows host. Different network vantage points can explain different reachability results.
+2. On the second Windows host, review the remote interactive logon and related RDP session records. Compare account, source address, and timestamp with the first host's activity.
+3. A successful login confirms authentication. Use endpoint and network records to establish how the session arrived and whether that path crossed an intended boundary.
+
 ## 6. Key Concepts
 
 - **Loopback binding** limits where a service accepts connections. Local processes and authorized intermediaries can still reach it.

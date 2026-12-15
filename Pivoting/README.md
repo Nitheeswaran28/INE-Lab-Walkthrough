@@ -39,6 +39,12 @@ The notes report that the first host was compromised, then provided access to TC
 
 The notes report **BadBlue HTTPd 2.7** on the second host. The solution describes subsequent compromise and flag retrieval. Record the second host separately and correlate its web requests with endpoint process records.
 
+### Show the change in reachability
+
+1. Record the two hosts and which one was initially reachable from Kali. An unanswered ping alone leaves open the possibility that only ICMP is filtered.
+2. The source's second service observation was made from a different network position. Label that vantage point in the timeline to explain why it appeared only after the first compromise.
+3. Review flow logs across the network boundary and compare the originating host and destination. Verify segmentation after containment using approved connectivity tests.
+
 ## 6. Key Concepts
 
 - **Pivoting** uses an intermediate host to reach another system.

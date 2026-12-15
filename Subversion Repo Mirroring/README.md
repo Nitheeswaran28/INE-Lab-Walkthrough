@@ -53,6 +53,12 @@ SELECT local_relpath, checksum FROM NODES;
 
 Compare the metadata with files in the authorized evidence copy. The PDF reports three findings: a committed flag file, a Django `SECRET_KEY` in `settings.py`, and another flag in `db.sqlite3`. Record which artifacts were present and keep sensitive values in restricted evidence.
 
+### Scope the copied working-copy evidence
+
+1. Keep the repository-root URL separate from the deployed web address. The first identifies where the working copy came from and the second identifies the exposure location.
+2. Use a read-only copy of the SQLite metadata to compare file paths, revisions, and references. Preserve the deployed file and metadata as separate evidence artifacts.
+3. After remediation, check that only deployable application files are published. Review logs and rotate sensitive values if the exposed snapshot contained them.
+
 ## 6. Key Concepts
 
 - **wc.db** records working-copy paths and repository information.

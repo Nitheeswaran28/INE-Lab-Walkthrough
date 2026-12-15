@@ -46,6 +46,12 @@ Leave the terminal running while you verify access.
 
 Open `http://<KALI_IP>/`, replacing the placeholder with the address of your Kali instance. Check that the page shows the expected content. When you finish, press **Ctrl+C** in the server terminal.
 
+### Verify what the test server is serving
+
+1. Before starting the server, place a harmless test file in a dedicated directory and confirm the current path. A directory server otherwise exposes whatever it can read there.
+2. Use a second terminal to request the test file and check its contents. A directory index confirms the listener is reachable while the file response confirms the intended document root.
+3. If the request fails, check the bind address and port before changing firewall settings. Stop the server at the end and confirm the port is no longer listening.
+
 ## 6. Key Concepts
 
 - The **working directory** determines which files the server can serve.

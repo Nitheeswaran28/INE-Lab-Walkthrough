@@ -42,6 +42,18 @@ The supplied walkthrough confirms that the credential was usable for administrat
 
 **Flag** `2b070a650a92129c2462deae7707b0c5`
 
+### Check the finding from the affected context
+
+1. Record the account from whoami and the audit context before interpreting results. The risk depends on whether a standard user can access the stored credential.
+2. When reviewing the report, capture the setting and account while masking the secret. Keep the raw output in restricted evidence storage if it must be retained.
+3. After removing the stored value and rotating the credential, repeat the same standard-user audit. Compare the finding and review subsequent administrator logons for unexpected sources.
+
+### Capture identity without exposing the secret
+
+Use `whoami /user` to record the user SID and `whoami /groups` to check the group's presence and attributes. This makes the audit context reproducible on a host with similarly named accounts.
+
+If the finding remains after the change, compare the exact configuration location and account named in both reports. Record whether the value remains present or whether the report refers to a different stored credential.
+
 ## 6. Key Concepts
 
 WinLogon automatic sign-in settings can expose credentials when the configuration stores them in a readable form. A local administrator credential can turn access as a standard user into control of the host.

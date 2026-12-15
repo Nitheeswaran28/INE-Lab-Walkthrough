@@ -76,6 +76,12 @@ put router.bin
 
 The source reports three readable names: `46xxupgrade.scr`, `boot.bin`, and `default.cfg`. Compare them with the approved TFTP export inventory and verify that firmware and configuration files are intentionally exposed.
 
+### Read the packet trace
+
+1. Compare a transfer before and after enabling trace. The initial read or write request goes to UDP 69, and the server may return data from a different transfer port.
+2. Track the block number through data and acknowledgments. A short final data block completes the exchange. An error packet tells you the server responded even though the operation failed.
+3. For the dummy upload, compare the size or hash of the retrieved copy when permitted. For an access error, check write policy and whether the server requires the destination to exist.
+
 ## 6. Key Concepts
 
 - TFTP uses UDP 69 for the initial request. A transfer can continue on a different UDP port.

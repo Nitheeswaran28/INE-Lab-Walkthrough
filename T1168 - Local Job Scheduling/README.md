@@ -38,6 +38,18 @@ Preserve the scheduled entry and relevant logs before removing the unauthorized 
 
 `79969e32981f722464fde4ce7f208883`
 
+## Connect the scheduler to the network listener
+
+1. Record the owner and cadence of the cron entry, then compare the first eligible run with the Python process start time. A scheduled entry alone does not prove it executed.
+2. Use the listener's process ID and working directory to determine what directory was served. Compare HTTP records with the trigger timestamp to establish which files were actually requested.
+3. Verify both cleanup outcomes separately. The scheduled job should be absent and the TCP listener should remain gone after the next scheduled interval.
+
+## Read-only follow-up on the Linux host
+
+Use `ps -o pid,ppid,user,lstart,args -p PID` with the listener PID from ss to capture context. On Linux, `readlink /proc/PID/cwd` can identify the working directory when your account has access.
+
+Check the job owner and HTTP process owner independently. A similarly named Python process could belong to a legitimate service. Compare its start time and working directory before attributing it to the lab job.
+
 ## Source Notes
 
 Based on the supplied INE walkthrough and screenshots. The lab entry uses read-only inspection commands and records the reported outcome. It omits the cron installation instructions and the task screenshot containing the initial lab password.

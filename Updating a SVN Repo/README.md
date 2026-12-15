@@ -56,6 +56,12 @@ svn diff branches/experimental-features/README.md -r28:29
 
 The PDF reports revision `r29` under `admin` with the message `Updated README file`. In the diff, look for the added README text on lines beginning with `+`.
 
+### Verify the revision on the server
+
+1. Before editing, record the working-copy URL and branch path then check status for unrelated edits.
+2. Review the README diff and commit only the intended path. Record the committed revision from the server response.
+3. Confirm the revision log lists the expected author, message, and changed path. A clean local working copy helps verify there are no leftover changes, while the server log confirms publication.
+
 ## 6. Key Concepts
 
 - A **working copy** contains local tracked files and SVN metadata.

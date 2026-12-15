@@ -43,6 +43,18 @@ The source reports a new privileged session after reboot. Compare reboot and ser
 
 Preserve the service configuration, executable metadata, and associated logs before remediation. After authorized cleanup, compare the service inventory and network activity against the baseline and confirm the unauthorized process and connection do not return after restart.
 
+## Build the service timeline
+
+1. Record the new service name, image path, service account, and start mode from the service inventory and compare them to the installation event.
+2. After the reboot timestamp, look for the service's process and its outbound connection in that order. Use process identifiers with boot-relative times because a PID can be reused.
+3. Verify containment by checking the service inventory and network telemetry after restart. Port 4444 can guide a search but does not identify the executable by itself.
+
+## Collect the service installation record
+
+Use `Get-WinEvent -FilterHashtable @{LogName='System'; Id=7045} -MaxEvents 20` in an authorized PowerShell session to find recent service installations. Read the service name and image path before looking up its current start mode.
+
+If the event is absent, inspect the live inventory and the available time range first. The current service configuration and historical event logs cover different points in time.
+
 ## Source Notes
 
 The supplied walkthrough and video provide the reported observations. Sampled footage shows port inventory around 00:38, session activity before the reboot around 02:38, and renewed session activity around 03:08. The committed frame shows port inventory. The source recording and operational commands for exploitation, persistence installation, and session recovery are omitted.

@@ -36,6 +36,12 @@ Open **Policy & Objects > Firewall Policy**. Edit the rule that matches traffic 
 
 Check the antivirus logs for the policy ID, protocol, and action. If the traffic is encrypted, confirm that the lab's SSL inspection configuration allows content inspection for the tested protocol.
 
+## Read the test evidence
+
+1. Check which outbound policy handled the connection before diagnosing the antivirus profile. A working internet connection can be using a different rule.
+2. Record the protocol, antivirus action, and matching policy ID for each test. A clean HTTP request establishes connectivity, while an EICAR event establishes enforcement.
+3. Test the executable attachment using a harmless fixture over the mail protocol configured for the profile. If it passes, verify protocol selection and whether encryption prevented content inspection.
+
 ## Source Notes
 
 The two supplied MP4s have identical SHA-256 hashes. The sampled recording covers evaluation-license setup and ends in the FortiGate interface inventory. The included frame is from approximately 05:15. The antivirus configuration steps come from the task screenshot and Fortinet documentation. The full recording and the task screenshot containing lab credentials are omitted. The verification table describes expected results.

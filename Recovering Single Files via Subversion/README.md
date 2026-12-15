@@ -53,6 +53,12 @@ SELECT local_relpath, checksum FROM NODES;
 
 The notes report a committed flag file, a Django `settings.py` containing a `SECRET_KEY`, and a project database named `db.sqlite3`. Compare the tracked paths and checksums against files already present in the evidence copy.
 
+### Validate the origin of a recovered file
+
+1. Record the repository root and repository-relative path before examining a collected copy. These fields distinguish similarly named files from separate projects.
+2. Compare the revision and checksum reference in the metadata with the retained copy. Analyze the application SQLite database separately from the SVN metadata database.
+3. Document which result is a committed file observation and which comes from a database row. The two have different provenance.
+
 ## 6. Key Concepts
 
 - **wc.db** stores working-copy metadata in SQLite.

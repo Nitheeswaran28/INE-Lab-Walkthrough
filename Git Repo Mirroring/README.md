@@ -47,6 +47,12 @@ The PDF reports a flag in an amended commit message, a Django `SECRET_KEY` in hi
 
 Compare deployment contents and web access logs to determine which metadata and objects were accessible. Review what those objects contain and which credentials or data need remediation.
 
+### Separate reachable and historical evidence
+
+1. Read HEAD from the authorized local copy and check whether it is a branch reference or a direct commit ID.
+2. Use a consistent identity field when counting contributors. Author and committer are separate Git roles, and the same person may appear under multiple aliases.
+3. Record which local artifact supports each finding. An amended commit message, a historical secret, and a SQLite value are different evidence types and may have different exposure windows.
+
 ## 6. Key Concepts
 
 - Git objects can preserve historical file contents and commit messages.

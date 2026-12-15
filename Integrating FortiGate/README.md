@@ -32,6 +32,18 @@ Wait for the lab's initial reset and boot to finish. Sign in with the lab-provid
 
 Confirm that FG1 is authorized and connected, its device settings were retrieved, and the policy package appears in FortiManager. Compare the imported values with the live FortiGate where a conflict was resolved. The requested workflow ends with the import into FortiManager.
 
+## Compare the imported configuration
+
+1. Record the FG1 serial, ADOM, and VDOM before discovery. Verify the same identifiers in the imported package so an apparently successful import cannot be mistaken for the correct device.
+2. For a conflicting address object, compare its subnet or range and where it is used before choosing the FG1 value. Then check the object once in the ADOM and again in a rule that references it.
+3. If device settings appear but the policies are missing, verify the import report and selected VDOM. Device discovery and policy import have separate completion states.
+
+## What to compare after import
+
+For a representative address object, compare the name, type, subnet or range, and the rules referencing it. For a representative policy, compare sequence, source and destination interfaces, address objects, service, action, and logging. A policy package can import successfully while an incorrect zone mapping would still cause problems on a later installation.
+
+If the device is discoverable but its configuration is unavailable, check the authorization result, ADOM compatibility, and connectivity from FortiManager to FG1. Clear those issues before rerunning the import.
+
 ## Source Notes
 
 Both supplied MP4s match the shared FortiGate setup recording by SHA-256. This entry links to its existing interface frame and uses the lab screenshots and Fortinet documentation for discovery and import. The full recordings and the task screenshot containing credentials are omitted. Discovery and import were documented without running them on the lab appliances.

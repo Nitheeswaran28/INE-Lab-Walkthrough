@@ -45,6 +45,12 @@ In **Policy & Objects > Firewall Policy**, select the inside and outside interfa
 
 Review firewall and authentication logs for the matching policy and user identity. Clear the existing FortiGate authentication session or use a different test client before repeating the unauthenticated tests.
 
+## Verify identity and policy matching
+
+1. Before signing in, test DNS against the configured resolver and record the DNS rule hit. Then request a plain HTTP URL and confirm the response leads to the expected FG1 portal.
+2. After signing in, check that the permitted web log includes the expected user and policy. Repeat with an account outside USERS from a fresh client to confirm the group restriction.
+3. If a private browser window still gets access, check FG1 for a cached authentication session tied to the client. Browser cookies alone may not determine the firewall's session state.
+
 ## Source Notes
 
 Both supplied videos have identical SHA-256 hashes and match the setup recording used for Configuring Antivirus. The sampled video shows appliance setup, so the walkthrough references the existing interface frame and uses the task screenshot and Fortinet documentation for the authentication steps. The full recordings and the task screenshot containing lab credentials are omitted. Verification results are expected outcomes.

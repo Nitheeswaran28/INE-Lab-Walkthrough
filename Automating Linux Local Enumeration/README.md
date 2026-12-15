@@ -47,6 +47,12 @@ The supplied notes describe the report fields without listing the actual distrib
 
 Compare the terminal output with the individual inventories. Group repeated observations by category and record any extra fields separately. Check whether a missing field reflects a permission limit or a difference in what each tool collected.
 
+### Validate automated findings manually
+
+1. Record the host, account, collection time, and scope before comparing inventories. An unprivileged collection can omit paths visible to an administrator.
+2. Pick a reported process, listener, or writable directory and corroborate it with a read-only local check. For example, compare a listener with ss output and its owning process with ps.
+3. Record missing tools and permission errors alongside the result. An empty collector section may reflect collection limits rather than absence of the configuration.
+
 ## 6. Key Concepts
 
 - **Service inventory** describes what is visible over the network.

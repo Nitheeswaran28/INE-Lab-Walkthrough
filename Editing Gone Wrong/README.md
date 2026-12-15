@@ -48,6 +48,12 @@ At **00:27**, the recording shows that `student` could run `/usr/bin/man` as roo
 
 The supplied solution reports that the rule allowed escalation to root. When auditing a real host, review how the rule was introduced, compare it with approved delegations, and check sudo and process logs for prior use.
 
+### Review what sudo actually delegates
+
+1. Start with the RunAs identity and the exact command and argument constraints shown by sudo -l. Record any NOPASSWD tag separately from command scope.
+2. Check whether the permitted program starts an interactive pager. Its behavior under sudo is part of the privilege grant and needs review alongside the sudo rule.
+3. After hardening the delegation, verify the intended administrative task still works and the standard account no longer receives the broad interactive grant.
+
 ## 6. Key Concepts
 
 - **Setuid** and **sudo** are separate ways privileges can be delegated.

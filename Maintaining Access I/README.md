@@ -42,6 +42,12 @@ The recording shows the remote host closing the SSH connection at **00:55**.
 
 Review the account's approved SSH keys and compare observed fingerprints with that inventory. If a private key may have been copied, coordinate revocation of the corresponding public key and check other systems that trust it. Verify that the revoked key is rejected, then review existing sessions separately.
 
+### Compare authentication before and after rotation
+
+1. Build a timeline of the password sign-in, SSH restart, and later key-based sign-in. In server logs, record the authentication method alongside the username and source.
+2. Password changes and SSH key authorization are independent controls. Review the authorized key inventory and matching public fingerprints when validating access revocation.
+3. When confirming containment, check both password policy and key authorization from an approved administrative session. Keep private-key material out of the evidence summary.
+
 ## 6. Key Concepts
 
 - SSH passwords and public keys are separate authentication methods.

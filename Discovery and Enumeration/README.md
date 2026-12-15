@@ -56,6 +56,12 @@ The supplied solution reports the same value for Flags 1 and 5.
 
 ![INE lab tasks](images/lab-tasks.png)
 
+## Explain the results by service
+
+1. For each host record the listener, tested resource, method or protocol, and result. Keep advertised HTTP methods separate from methods verified by configuration.
+2. An FTP listing proves the directory entry was visible. It does not establish that the FTP account could read its bytes. Compare the filesystem ACL with the identities running FTP and HTTP.
+3. Treat stored printer macros and print jobs as different data sources. Preserve their labels in evidence even when the source reports the same flag value elsewhere.
+
 ## Source Notes
 
 Based on the provided INE screenshots and pasted solution. The entry records the exposures and reported flags, with read-only examples for service and HTTP method discovery. Operational exploitation, credential cracking, and printer data extraction steps were omitted.

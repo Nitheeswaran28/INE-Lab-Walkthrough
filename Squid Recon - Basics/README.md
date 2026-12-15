@@ -55,6 +55,12 @@ The PDF reports that the proxy forwarded the request to the local Apache service
 
 ![INE flag prompt](images/lab-flag.png)
 
+### Interpret the proxy and origin responses
+
+1. Capture the request destination, status code, and headers. A 407 is an authentication challenge from the proxy, while an origin can issue its own 401.
+2. An unauthenticated success demonstrates the decision for that one client and destination. Compare it with the matching Squid access rule before describing the entire proxy as open.
+3. For the local Apache finding, compare its bound address and port with the destination recorded by Squid. This identifies how the proxy and origin logs describe the same request.
+
 ## 6. Key Concepts
 
 A forwarded request originates from the proxy's network position. A service that listens locally can still be reachable through a proxy whose destination rules permit it.

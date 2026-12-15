@@ -43,6 +43,18 @@ Check for an earlier broad allow that would bypass the intended service restrict
 
 [Fortinet policy package and device settings installation](https://docs.fortinet.com/document/fortimanager/7.6.3/administration-guide/153046/installing-policy-packages-and-device-settings)
 
+## Validate the route, policy, and logs together
+
+1. On FG1, inspect the active default route and confirm that the R1 next hop resolves through port3. A configured route can be inactive if its interface or next hop is unavailable.
+2. From KaliPC, record one DNS lookup, one HTTP request, and one HTTPS request. A working DNS lookup with failing web traffic points to a different policy or routing issue than a failed lookup.
+3. Confirm the web log records the accept policy and the blocked test records the deny policy. If logs are written at session end, close the test connection before searching.
+
+## Inspect the running FortiGate configuration
+
+On FG1, use `show system zone` to confirm physical membership and `get router info routing-table all` to confirm the active default route. Compare both with the installation preview. The zone names in the running policies should resolve to the local zones, while the package uses the normalized names.
+
+Check the policy ID and action on one allowed HTTPS session and one denied session. If the wrong policy ID appears, inspect sequence and direction before changing service objects.
+
 ## Source Notes
 
 Both supplied MP4s match the previously reviewed FortiGate setup recording by SHA-256. This entry reuses its interface frame. The configuration steps come from the lab screenshots and Fortinet documentation. The full recordings and screenshots containing lab credentials were omitted. The installation and traffic tests were documented but not run on the appliances.

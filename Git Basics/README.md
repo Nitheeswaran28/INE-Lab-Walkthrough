@@ -72,6 +72,12 @@ git remote -v
 
 The PDF reports two remote labels, `feature-request` and `origin`, which point to different GitHub URLs. A branch and a remote can share a label.
 
+### Observe the difference between HEAD and a branch
+
+1. Record git status and git log before switching revisions. The current branch points to a commit, while HEAD describes what is checked out.
+2. When inspecting a detached commit, compare git status and git rev-parse HEAD. The checkout is still at a valid commit even though there is no active branch name.
+3. Return to the original branch and use git remote -v to examine configured URLs. Fetch and push URLs can differ, and viewing them does not contact the remote.
+
 ## 6. Key Concepts
 
 - A **branch** is a name that points to a commit and advances as new commits are made on it.

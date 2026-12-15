@@ -51,6 +51,12 @@ grep -C1 'IN CNAME' output.txt | grep 'IN A'
 
 The first command counts matching alias rows. The second helps locate address rows near them. Verify each row's record type, then count each IPv4 value once. The PDF reports **four distinct IPv4 addresses** among the wildcard CNAME results.
 
+### Establish a wildcard baseline
+
+1. Query several freshly generated names at the same label depth against the assigned authoritative server. Compare the returned addresses and response codes.
+2. Compare those answers with known names before counting distinct observed addresses. A wildcard answer makes existence of a matching explicit name uncertain.
+3. Keep address sets, aliases, and errors separate when interpreting output. A timeout is neither a positive answer nor an authoritative denial.
+
 ## 6. Key Concepts
 
 - **CNAME** identifies an alias. **A** records carry IPv4 addresses.

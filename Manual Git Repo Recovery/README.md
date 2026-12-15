@@ -61,6 +61,12 @@ git status
 
 The PDF reports that a local reconstruction eventually displayed history and recovered Django application files. Missing refs or objects limited what Git could display during the intermediate checks. Record which commits, trees, and files were present in the evidence.
 
+### Document gaps in the recovered history
+
+1. In a collected local copy, resolve HEAD to its reference when it is symbolic. If the reference is missing from the copy, report that it could not be confirmed.
+2. Compare recovered commit IDs and their parent IDs before drawing conclusions about an amend. A missing parent in a partial copy is a collection gap.
+3. Record the source of each branch name and distinguish a branch reference from text mentioned in a commit message.
+
 ## 6. Key Concepts
 
 - **HEAD** can name the checked-out branch.

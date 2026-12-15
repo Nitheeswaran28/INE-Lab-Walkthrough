@@ -53,6 +53,12 @@ ls -al /etc/cron*
 
 Review the visible files and directories. This lists cron-related paths on Kali. It does not inventory the target's scheduled jobs or show when a job last ran.
 
+### Keep process evidence tied to the host
+
+1. Record the hostname before saving process output. Compare the process name, user, PID, parent PID, and start time because PIDs can change after restart.
+2. A process listing shows what is running at collection time. A cron directory or crontab shows what is scheduled, whether or not a job has run.
+3. The source checked cron directories on Kali. Label those results as Kali observations and use Linux target records if assessing the target's scheduled jobs.
+
 ## 6. Key Concepts
 
 - A **PID** identifies a process instance and can change when a service restarts.

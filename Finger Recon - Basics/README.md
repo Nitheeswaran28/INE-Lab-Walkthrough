@@ -65,6 +65,12 @@ finger john@LAB_HOST
 | 7 | Plan for `jil` | `Call John` |
 | 8 | Login date and time for `tim` | `Dec 18 07:52` |
 
+### Distinguish the account and profile fields
+
+1. When comparing results, record the login identifier separately from the display name. The lab puts the flags in display names.
+2. Mail forwarding, plan text, and key information are different fields. Record the exact field that supports each answer instead of treating a mention of a second user as proof of forwarding.
+3. A reported login time without a year or time zone is relative to the lab output. Preserve the displayed value and obtain supporting session logs if a precise timestamp is needed.
+
 ## 6. Key Concepts
 
 A Finger response can expose both system activity and profile information. The display name can differ from the login name, and the fields returned depend on the service configuration.

@@ -44,6 +44,12 @@ In FortiClient on Windows, open **Remote Access**, add an **SSL VPN** connection
 
 [FortiClient connection setup](https://docs.fortinet.com/document/forticlient/7.4.5/administration-guide/205286/configuring-ssl-vpn-connections)
 
+## Diagnose each stage of the tunnel
+
+1. If the client cannot reach the gateway, verify the configured external interface, listening port, and route to the server before investigating the account.
+2. For a certificate error, compare the endpoint to the certificate identity and confirm Windows trusts the verified lab certificate. A password change will not correct a certificate mismatch.
+3. After sign-in, compare the client route, firewall policy hit, and return path. A route to 10.1.12.0/24 proves the client knows where to send traffic, while a successful service response confirms forwarding in both directions.
+
 ## Source Notes
 
 Both supplied MP4s match the previously reviewed FortiGate setup recording by SHA-256. This entry reuses its interface frame and derives the VPN steps from the lab task screenshot and Fortinet documentation. The full recordings and the screenshot containing lab credentials are omitted. The verification steps describe expected outcomes and were not run on the appliance.

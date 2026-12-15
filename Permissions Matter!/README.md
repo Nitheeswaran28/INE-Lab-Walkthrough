@@ -48,6 +48,12 @@ At **00:44**, the recording shows `/etc/shadow` owned by `root:shadow` with mode
 
 The supplied solution reports that the misconfiguration allowed the lab user to obtain root privileges. For defensive review, compare the file with a trusted baseline, check authentication and file-change records, and assess whether credential data or privileged accounts were altered.
 
+### Validate effective access to the authentication file
+
+1. Record the mode, owner, and group without printing password hashes. Check ACLs where available because the displayed mode may not fully explain a user's effective access.
+2. Compare the recorded settings with the distribution baseline. Avoid assuming a universal mode across Linux variants.
+3. After remediation, recheck access from the original unprivileged context and compare metadata or integrity records for changes made during the exposure window.
+
 ## 6. Key Concepts
 
 - **Owner, group, and other** each have their own permission bits.

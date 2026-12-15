@@ -46,6 +46,12 @@ The PDF reports **28 revisions**, with **admin** authoring the most. The verbose
 
 The PDF reports that a Django setting in `settings.py` was added in revision **3** and removed on `secret_refactoring` in revision **6**. The SQLite database at revision **1** still had the lab table that was removed in revision **2**. Record the file, revision, and exposure type in the review.
 
+### Make revision counts reproducible
+
+1. Record the repository UUID and checkout URL from svn info. The UUID identifies the repository even if the URL later changes.
+2. Use revision history for the project path to count entries and group by author. The highest repository revision can include changes elsewhere and can differ from the project count.
+3. For historical findings, record the revision and path beside each result. Treat the application SQLite flag as a separate artifact from version-control history.
+
 ## 6. Key Concepts
 
 - A **repository UUID** identifies the repository. A **revision number** identifies a point in its history.

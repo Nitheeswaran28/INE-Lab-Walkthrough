@@ -48,6 +48,12 @@ The [source notes](lab-source.md) report that Wget on Linux retrieved `php-backd
 
 The solution reports a successful download. It does not establish execution or placement in a web root.
 
+### Trace file delivery with read-only evidence
+
+1. Record the Samba listener and host role as initial context. Then build a separate timeline for the source HTTP server and destination Linux host.
+2. Compare the HTTP request, destination file metadata, and process records. A successful transfer and a file execution require different evidence.
+3. For a harmless reproduction of the transfer mechanics, use a text fixture and compare its SHA-256 digest before and after transfer in the authorized lab.
+
 ## 6. Key Concepts
 
 - **TCP 445** identifies the Samba exposure in this scenario.

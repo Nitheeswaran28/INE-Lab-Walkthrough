@@ -43,6 +43,12 @@ The solution reports that the zone's A record was redirected to the Kali address
 
 The solution reports creation, modification, and deletion of a subdomain A record. It also shows an update rejected after its record-existence prerequisite failed. In the creation example, the PDF's command and narrative use different subdomain names. Verify the queried name against the update logs or zone history before treating the creation as confirmed.
 
+### Check an authorized DNS change from both sides
+
+1. Record the authoritative answer, TTL, and responding server before an approved change. Query the same server again afterward to separate the update from caching effects.
+2. An A record maps a name to IPv4 while a TXT record stores arbitrary text. Confirm the exact record type and name when comparing results.
+3. For a prerequisite failure, check the server's response and the current record state before retrying. Verify dynamic update authorization in the zone configuration.
+
 ## 6. Key Concepts
 
 - An **A record** maps a name to an IPv4 address. A **TXT record** stores text.

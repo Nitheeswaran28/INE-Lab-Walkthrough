@@ -37,6 +37,18 @@ Apply the settings and reopen the pages to confirm the saved values. Rollover cl
 
 If the filtered view is empty, check the generated session without the country filter. An Indian website can use a CDN address that FortiAnalyzer classifies elsewhere. The filter matches destination-IP geolocation.
 
+## Distinguish retention, rollover, and filtering
+
+1. Record whether you are changing appliance file deletion or an ADOM storage policy. The 90-day and 30-day settings are independent of the active file's 400 MB rollover threshold.
+2. Before applying the country filter, open the KaliPC session and inspect the destination country FortiAnalyzer actually recorded. Use the destination field rather than the site's domain suffix.
+3. For CENTRAL coverage, compare the group membership with device names seen in the unfiltered time range. An idle device may need a fresh logged test before it appears.
+
+## Save the evidence for each objective
+
+Capture the CENTRAL membership list, the pair of retention values, the rollover threshold, and one filtered traffic record. The 400 MB setting can be verified from configuration without filling the appliance disk.
+
+For the traffic record, retain the device, action, service, destination IP and country, and event timestamp. These fields show whether the search demonstrated ingestion and both filter criteria.
+
 ## Source Notes
 
 Both supplied MP4s match the shared FortiGate setup recording by SHA-256. The entry reuses its existing interface frame. The FortiAnalyzer tasks come from the supplied screenshots and Fortinet documentation. The full recordings and the task screenshot containing lab credentials are omitted. The validation steps were not run on the lab appliances.

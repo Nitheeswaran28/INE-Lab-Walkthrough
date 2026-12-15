@@ -44,6 +44,12 @@ The solution reports that the FTP compromise was followed by collection of Linux
 
 The solution reports that the lab recovered a weak password for `root` from a collected hash. Record the affected account and the reported outcome. Keep credential material in restricted evidence storage if the investigation requires it.
 
+### Explain the impact of the reported password finding
+
+1. An exposed password hash can be attacked offline, so failed-login limits do not resolve exposure of the hash file itself.
+2. Record the account and how the source reached the finding while masking the password and hash. Correlate the initial FTP exposure with root account activity using host logs.
+3. Remediation must address both the compromised service and the affected credential. Verify the replacement service version and review privileged access after rotation.
+
 ## 6. Key Concepts
 
 - A **service fingerprint** describes the software a scan observed. Package evidence can help verify the finding.

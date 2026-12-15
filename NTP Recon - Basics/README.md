@@ -66,6 +66,12 @@ ntpq -c lpeers LAB_HOST
 
 The PDF reports **5** pool servers. This count reflects the lab snapshot and can vary with the server's associations.
 
+### Read the clock and peer evidence
+
+1. A UDP port result is an indication of reachability. A successful time response is stronger evidence that the server is available for synchronization.
+2. The ntpq clock variable reports server time while ntpdate query output also provides the estimated offset from the client. Record both with their time basis before comparing them.
+3. For the peer count, inspect the association list at one point in time and distinguish upstream entries from output headers or summary lines. A changed pool can produce a different result later.
+
 ## 6. Key Concepts
 
 The NTP time query and the control queries used for server metadata serve different purposes. A server can answer time requests while restricting access to its clock variables and peer list.

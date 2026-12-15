@@ -43,6 +43,12 @@ The supplied sudo listing reportedly allowed passwordless execution of Apache as
 
 The notes identify a web terminal on TCP 31331. Its initial process had a restricted filesystem view. The solution reports that the terminal later accessed files beyond that boundary. Review the service account, process capabilities, and filesystem isolation settings, then verify that the terminal can reach only the intended paths.
 
+### Describe the failed boundaries
+
+1. For the restricted SSH account, verify which commands and configuration files affect the session. A small PATH can restrict discovery while still leaving capabilities in allowed programs.
+2. Review the sudo rule's run-as identity, permitted environment, and binary together. Any one field can look ordinary when viewed in isolation.
+3. For the web terminal, compare its process identity, capabilities, and filesystem confinement. Document which control was expected to contain it and what host-side evidence contradicts that expectation.
+
 ## 6. Key Concepts
 
 - **Restricted shells** limit interactive behavior. Review the capabilities of every allowed program.

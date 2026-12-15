@@ -40,6 +40,12 @@ The solution reports a successful RDP logon as `alice`. The recording shows the 
 
 ![Windows desktop in the recorded RDP session at 02:55](images/video-rdp-desktop-0255.png)
 
+### Distinguish account creation from remote use
+
+1. Correlate account creation and local group membership changes with the time RDP became reachable. Record each change separately because enabling RDP alone does not identify who used it.
+2. Review remote interactive logon evidence for account, source address, and time. Then compare against RDP session records where available.
+3. After containment, verify the unexpected account and group membership are absent and confirm that the approved RDP configuration still matches the baseline.
+
 ## 6. Key Concepts
 
 RDP configuration permits remote desktop connections. Account state and group membership affect who can sign in. An interactive desktop session establishes that access occurred at that time.

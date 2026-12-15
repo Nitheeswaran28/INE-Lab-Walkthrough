@@ -39,6 +39,12 @@ The notes report application compromise in the `www-data` context. The applicati
 
 The second host exposed MySQL on TCP **3306**. The solution reports database access followed by command execution associated with a MySQL user-defined function. Review database authentication and administrative statements alongside file creation and process activity on the database host.
 
+### Correlate web, database, and endpoint evidence
+
+1. Record the inbound web transaction and the web process identity. Then identify outgoing database connections from the same host in the relevant time window.
+2. Check the database authentication source and selected account against the application baseline. An application database login is routine unless other evidence ties it to unexpected activity.
+3. Where network and host clocks differ, record offsets and source timestamps before constructing a sequence. Preserve enough context to distinguish observed access from inferred lateral movement.
+
 ## 6. Key Concepts
 
 - **Service fingerprints** help identify software for follow-up.

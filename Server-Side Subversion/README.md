@@ -46,6 +46,12 @@ svn log --verbose
 
 The PDF reports current revision **4**. The standalone flag file was present at **r3** and deleted at **r4**. A SQLite database at **r1** contained the lab table before it was removed at **r2**.
 
+### Compare access paths
+
+1. Identify whether the web server exposes a repository backing directory, a working copy, or an export. Each contains different artifacts and implies a different exposure scope.
+2. Compare the SVN anonymous-access setting with what the web service actually served. These controls are independent when a second service publishes repository files.
+3. Record the revision identifier and source of each finding. Review the affected virtual host and invalidate any credentials that were reachable through the exposure.
+
 ## 6. Key Concepts
 
 - A rule in `robots.txt` guides crawlers. The web server controls access.

@@ -46,6 +46,12 @@ The comparison is against the current working tree. The PDF used it to examine c
 
 The solution reports that an unauthorized change reached the running API through automatic deployment and that the resulting API behavior led to root-level command execution. Compare Git server authentication logs, pushed commit IDs, deployment records, and runtime process events to verify the sequence.
 
+### Trace the change from Git to deployment
+
+1. Record the commit ID, actor, and time from authorized Git audit records and compare them with the deploy job's revision and timestamps.
+2. Review both repository access and the API path that exposed configuration. Closing the API exposure and revoking the affected credentials address different parts of the incident.
+3. After remediation, validate that the deployment references the approved revision and that the exposed path no longer returns repository internals.
+
 ## 6. Key Concepts
 
 - **Git configuration exposure** can leak repository credentials.

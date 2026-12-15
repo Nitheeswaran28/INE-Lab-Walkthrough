@@ -45,6 +45,12 @@ The PDF reports that one of the candidate shared secrets was accepted. This valu
 
 The PDF reports that the supplied test pairs for `admin` and `bob` were accepted and the pair for `support` was rejected. The lab expects `support` as the username answer. In an investigation, a rejected pair alone leaves open whether the username exists.
 
+### Correlate client and user decisions
+
+1. Build a small table with the observed port, RADIUS response, username, and server-side reason for each supplied test. UDP reachability alone does not establish authentication success.
+2. Inspect the authorized client definition before interpreting account tests. A client-side configuration mismatch and a rejected user credential can look similar from the requesting machine.
+3. The lab expects support for the rejected pair. Check the authoritative account directory before making a claim about whether that username exists.
+
 ## 6. Key Concepts
 
 - **Authentication** checks user access. **Accounting** records session activity.

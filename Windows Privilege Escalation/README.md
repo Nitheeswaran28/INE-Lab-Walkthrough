@@ -40,6 +40,12 @@ The notes report **HTTP File Server 2.3** on TCP 80 of `demo2.ine.local`. The ac
 
 In Process Monitor on the analysis machine, review `CreateFile` events for `dvta.exe` with the result `NAME NOT FOUND`. The notes report missing lookups for `Dwrite.dll` and `VERSION.dll` under `C:\dvta`. Check directory permissions and application startup context. A missing-file event is a lead. Use module-load telemetry to verify what the process actually loaded. The supplied solution reports administrator-context execution on the separate victim machine.
 
+### Separate the three Windows findings
+
+1. For account evidence, record the user, active token, and group membership independently. Group membership alone does not establish the privileges of an individual process.
+2. For service evidence, compare the service account with the permissions on its configured executable and parent directories. Preserve the service configuration before correcting the ACL.
+3. For DVTA, group Process Monitor events by process and candidate DLL path. A missing lookup is routine on its own. Review effective write access and whether the privileged application later loads a candidate.
+
 ## 6. Key Concepts
 
 - Administrator group membership and the elevation state of a process are separate observations.
