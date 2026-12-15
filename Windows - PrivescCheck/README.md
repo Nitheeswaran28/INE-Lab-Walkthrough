@@ -10,8 +10,6 @@ Review how a Windows configuration audit found an exposed administrator credenti
 
 INE provides a Windows VM and a Kali VM. The source starts the configuration audit on Windows as the standard user `student`.
 
-![INE lab tasks](images/lab-tasks.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -30,13 +28,21 @@ flowchart LR
 
 ### T1. Confirm the account context
 
+Record the user SID or account name before interpreting report output. State whether the audit ran with a standard or elevated token.
+
+![INE lab tasks](images/lab-tasks.png)
+
 Open PowerShell on the Windows lab VM and run `whoami`. The source identifies the starting account as `student`.
 
 ### T2. Review the audit finding
 
+In the report, identify the WinLogon finding, affected account, and configuration location. Mask the secret in screenshots and notes.
+
 In the PrivescCheck report, locate the WinLogon credential finding and record the affected host and account. The source reports that the audit exposed a credential for the local Administrator account while running as `student`. Treat the report as sensitive because it can contain credential values.
 
 ### T3. Assess impact and record the lab outcome
+
+Record the source's administrator-access outcome and flag separately from the initial evidence. After cleanup, compare a fresh standard-user audit with the original result.
 
 The supplied walkthrough confirms that the credential was usable for administrator access. It then reports the flag from the Administrator desktop.
 

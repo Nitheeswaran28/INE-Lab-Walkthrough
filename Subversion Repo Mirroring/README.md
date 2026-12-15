@@ -10,8 +10,6 @@ Investigate an Apache deployment that retained its SVN working-copy directory af
 
 The INE lab provides Kali and an Apache server on TCP 80. The checks below assume an authorized local evidence copy of the exposed SVN working-copy directory.
 
-![INE lab questions](images/lab-questions.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -29,9 +27,15 @@ The PDF uses **Nmap** for service discovery and **SQLite** to inspect SVN metada
 
 ### T1. Identify what remained in the deployment
 
+Inventory which files were removed during deployment and which SVN metadata remained. Note whether each item came from the webroot or the collected copy.
+
 The PDF reports Apache on TCP 80 and an exposed `.svn` directory. Its `wc.db` stored working-copy metadata, while pristine copies retained tracked file content.
 
 ### T2. Verify the repository identity
+
+Read the repository root referenced by the metadata and record its domain. Compare it with the deployed URL before reporting where the working copy originated.
+
+![INE lab questions](images/lab-questions.png)
 
 Open the local metadata database in read-only mode.
 
@@ -46,6 +50,8 @@ SELECT root FROM REPOSITORY;
 The PDF reports the repository domain **`svn-repo.evilcorp.com`**.
 
 ### T3. Scope the retained file contents
+
+Compare the historical file references with the retained artifacts and identify the application database separately. Preserve the revision or artifact label alongside each reported finding.
 
 ```sql
 SELECT local_relpath, checksum FROM NODES;

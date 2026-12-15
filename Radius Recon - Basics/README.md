@@ -8,8 +8,6 @@ Identify the RADIUS authentication and accounting services and review how a clie
 
 The PDF calls the RADIUS host `target-1`. Run the service checks from the assigned lab client.
 
-![INE lab questions](images/lab-questions.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -27,6 +25,10 @@ flowchart LR
 
 ### T1. Check the two RADIUS services
 
+Check UDP 1812 and 1813 independently. Label the authentication and accounting tests before interpreting any responses, especially where Nmap reports an ambiguous UDP state.
+
+![INE lab questions](images/lab-questions.png)
+
 ```bash
 nmap -sU -p1812 target-1
 nmap -sU -p1813 target-1
@@ -39,9 +41,13 @@ nmap -sU -p1813 target-1
 
 ### T2. Review the shared-secret finding
 
+Compare the observed exchange with the authorized definition of the RADIUS client. Record the client identity and whether the shared-secret check succeeded without copying the secret.
+
 The PDF reports that one of the candidate shared secrets was accepted. This value belongs to the client-server relationship. Review the server's authorized client configuration to verify that relationship.
 
 ### T3. Compare user authentication outcomes
+
+Review accepted and rejected responses by supplied test pair. Record admin and bob as accepted and support as the rejected pair. Consult account records before inferring whether the username exists.
 
 The PDF reports that the supplied test pairs for `admin` and `bob` were accepted and the pair for `support` was rejected. The lab expects `support` as the username answer. In an investigation, a rejected pair alone leaves open whether the username exists.
 

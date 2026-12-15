@@ -10,8 +10,6 @@ Investigate Git metadata exposed by an Apache deployment. The lab shows how a br
 
 The lab provides a Kali workstation and an Apache server. Inspect repository metadata from an authorized local evidence copy in the steps below.
 
-![INE lab questions](images/lab-questions.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -29,9 +27,15 @@ The PDF reports using Nmap and Nikto to identify Apache and the Git exposure. Lo
 
 ### T1. Record the exposure
 
+From an administrator-owned copy or server logs, identify what Git metadata was reachable over HTTP. Directory-listing settings and direct access to known files should be checked separately.
+
 The PDF reports that Apache denied the `.git` directory listing while serving individual repository files. Compare deployment contents and server access records to determine which Git metadata was exposed.
 
 ### T2. Identify the branch in HEAD
+
+Read whether HEAD is symbolic. If it points to refs/heads, record the branch and check whether that reference exists in the collected copy.
+
+![INE lab questions](images/lab-questions.png)
 
 From an authorized local evidence copy, inspect the HEAD file.
 
@@ -43,6 +47,8 @@ The PDF reports `refs/heads/feature-request`, so the current branch was **featur
 
 ### T3. Review the amended commit and branch evidence
 
+Use the collected reflog or commit records to associate an amended entry with its prior commit. Treat the flag branch as verified only where a reference or captured source identifies it.
+
 Review the locally collected reflogs.
 
 ```bash
@@ -53,6 +59,8 @@ cat .git/logs/refs/heads/master
 The PDF reports that an older commit message contained a flag and that the master reflog revealed a branch beginning with `flag_`. A reflog can retain object IDs and action messages after a reference moves. A referenced commit can be inspected if its object is available in the evidence copy.
 
 ### T4. Assess the available history
+
+List which refs, objects, and history are available in the evidence. If an object is missing, record a collection gap without asserting that it never existed.
 
 ```bash
 git log

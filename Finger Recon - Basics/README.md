@@ -4,8 +4,6 @@
 
 Inspect what a Finger service exposes about user accounts and identify which fields reveal contact details, activity, and project information.
 
-![INE lab overview](images/lab-overview.png)
-
 ## 2. Lab Environment
 
 The lab provides a Kali terminal and a Finger server at the assigned address ending in `.3`. Use the address from your own session for `LAB_HOST`. The gateway ending in `.1` is outside the exercise scope.
@@ -26,9 +24,15 @@ flowchart LR
 
 ### T1. Review the account count
 
+Record the supplied list as the denominator for the lab count. Preserve the reported 27 matches and distinguish confirmed account responses from connection or service failures.
+
+![INE lab overview](images/lab-overview.png)
+
 The source reports **27** accounts matching the supplied user list. This is the count for that list.
 
 ### T2–T3. Inspect contact and display-name fields
+
+Compare the login field with the displayed full name before recording each flag. For the office phone, copy the contact field attached to the admin response.
 
 ```bash
 finger admin@LAB_HOST
@@ -48,6 +52,8 @@ The `admin` office phone in the source is `989-905-2731`. The display names of `
 ![INE flag prompts](images/lab-flags.png)
 
 ### T4–T8. Review forwarding, project, PGP, plan, and login details
+
+Check tom's forwarding field, tim's project and login fields, jim's PGP information, and jil's plan individually. Preserve the login timestamp as displayed because the source does not give its year or time zone.
 
 ```bash
 finger tom@LAB_HOST

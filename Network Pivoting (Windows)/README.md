@@ -10,8 +10,6 @@ Trace how access to one Windows host exposed a loopback-only database and enable
 
 The lab provides Kali, `demo.ine.local`, and `demo2.ine.local`. The first host responded to the initial reachability check. The second did not.
 
-![INE lab environment](images/lab-tasks.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -29,13 +27,21 @@ Nmap supplied the service fingerprints. The lab used SSH and FreeRDP for remote 
 
 ### T1. Record the first connection
 
+Record initial service reachability and the network location of the observer. The baseline should identify which connections were direct.
+
+![INE lab environment](images/lab-tasks.png)
+
 The solution reports **OpenSSH 7.7** on TCP **22** of `demo.ine.local`, followed by SSH access as `admin`. In a defensive review, record the account, source address, and authentication outcome.
 
 ### T2. Identify the local database
 
+Use the first host inventory to distinguish a database listening locally from one reachable across the lab network. Correlate listening endpoints with the process owner in local telemetry.
+
 The notes identify `mysqld` listening on loopback at TCP **3306**. It did not appear as an open port in the external scan. The lab subsequently identified **MySQL 5.5.20-log** through the existing SSH connection and reported weak database authentication followed by SYSTEM-level access. Correlate the SSH session, database authentication records, and endpoint process events.
 
 ### T3. Trace the second host's RDP session
+
+Compare the second host's remote interactive logon, RDP session entries, and source address. Confirm the time ordering with the first host's network records.
 
 The notes report an active `mstsc.exe` session under Administrator on the first host, exposure of credentials associated with the second host, and a successful RDP logon to `demo2.ine.local`. Compare the first host's outbound connections with the second host's logon records to assess whether the events belong to the same sequence.
 

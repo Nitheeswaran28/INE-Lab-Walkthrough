@@ -10,8 +10,6 @@ Trace how exposed Git configuration led to a credential leak and an unauthorized
 
 The lab provides Kali and a server hosting a calculator frontend on TCP **5000** and its Python API on TCP **8000**. The Git server automatically deployed pushed changes to the API.
 
-![INE flag prompts](images/lab-questions.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -29,9 +27,15 @@ The source uses **Nmap** for service inventory, a **Git scanner** for exposure d
 
 ### T1. Identify the exposed application files
 
+Review the accidentally published API and Git paths from authorized logs and the deployment artifact. Capture which files were reachable and redact secrets.
+
+![INE flag prompts](images/lab-questions.png)
+
 The PDF reports that a file-serving route on port 8000 exposed application files and Git metadata. The exposed Git configuration contained credentials for an authorized repository user. Review application access logs to establish which resources were served and when.
 
 ### T2. Review the security fix in local history
+
+Compare the local security-fix commit with the earlier revision. Record what access check changed and confirm the expected route behavior using approved tests.
 
 On an authorized local copy of the application repository, review the history and the comparison cited in the PDF.
 
@@ -43,6 +47,8 @@ git diff 4bcfb590014321deb984237da2a319206975170f
 The comparison is against the current working tree. The PDF used it to examine changes to input checks in `API.py` before Python's `eval` call.
 
 ### T3. Correlate the unauthorized deployment
+
+Match the deployed revision to the Git audit trail and deployment job. Verify that affected credentials were revoked and that the approved revision is serving.
 
 The solution reports that an unauthorized change reached the running API through automatic deployment and that the resulting API behavior led to root-level command execution. Compare Git server authentication logs, pushed commit IDs, deployment records, and runtime process events to verify the sequence.
 

@@ -8,8 +8,6 @@ Inspect an SVN working copy and use revision history to understand what the repo
 
 The lab provides a Kali terminal and an SVN server hosting `codebase` on TCP 3690. Run the checks below from an authorized lab working copy.
 
-![INE lab questions](images/lab-questions.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -27,6 +25,10 @@ flowchart LR
 
 ### T1. Identify the repository and revision
 
+Use repository information from the authorized working copy to record project URL, repository UUID, and revision. Verify which path the revision applies to.
+
+![INE lab questions](images/lab-questions.png)
+
 ```bash
 svn info
 ```
@@ -34,6 +36,8 @@ svn info
 The PDF reports repository UUID `9fcbe1c7-c821-4f74-887b-fec30a21afbf` and revision **28**.
 
 ### T2. Review authors and historical paths
+
+Read the log for the project path and count distinct revision entries before grouping by author. A repository-wide revision number may include unrelated projects.
 
 ```bash
 svn log
@@ -43,6 +47,8 @@ svn log --verbose
 The PDF reports **28 revisions**, with **admin** authoring the most. The verbose log shows historical branch paths `experimental-features`, `experimental_changes`, and `secret_refactoring`, plus the tag `release-1.0`.
 
 ### T3. Trace exposure in historical revisions
+
+Record path and revision for historical findings and the application database as a distinct evidence source. Keep sensitive key values out of the evidence summary.
 
 The PDF reports that a Django setting in `settings.py` was added in revision **3** and removed on `secret_refactoring` in revision **6**. The SQLite database at revision **1** still had the lab table that was removed in revision **2**. Record the file, revision, and exposure type in the review.
 

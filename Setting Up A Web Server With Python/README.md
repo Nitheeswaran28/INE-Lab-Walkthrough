@@ -10,8 +10,6 @@ Start a simple HTTP server on Kali and use Firefox to verify that it serves file
 
 The lab provides a Kali desktop and a separate host at `demo.ine.local`. Run the server on Kali and open the **Kali IP address** in Firefox.
 
-![INE lab environment and tools](images/lab-tasks.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -30,9 +28,15 @@ flowchart LR
 
 ### T1. Choose the directory
 
+Create a dedicated directory containing a harmless fixture and confirm the working path. The directory you serve determines which files the server lists.
+
+![INE lab environment and tools](images/lab-tasks.png)
+
 Open a terminal in the directory containing the lab file you intend to serve. The server uses the current working directory, so check its contents before starting.
 
 ### T2. Start the web server
+
+Start the server from that directory using the documented Python version. Confirm the listening address and port so the browser URL can be constructed accurately.
 
 The supplied solution uses the Python 2 module `SimpleHTTPServer` on port 80.
 
@@ -43,6 +47,8 @@ python -m SimpleHTTPServer 80
 Leave the terminal running while you verify access.
 
 ### T3. Verify the server in Firefox
+
+Open the fixture in Firefox and compare the response body with its local contents. Check the terminal for the matching request and stop the server after the exercise.
 
 Open `http://<KALI_IP>/`, replacing the placeholder with the address of your Kali instance. Check that the page shows the expected content. When you finish, press **Ctrl+C** in the server terminal.
 

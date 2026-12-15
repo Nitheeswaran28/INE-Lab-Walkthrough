@@ -4,8 +4,6 @@
 
 Identify the NTP protocol version, query the server clock, and inspect the kernel and peer information that the server exposes.
 
-![INE lab overview](images/lab-overview.png)
-
 ## 2. Lab Environment
 
 The lab provides a Kali terminal and an NTP server at the assigned address ending in `.3`. Substitute that address for `LAB_HOST`. The gateway ending in `.1` is outside the exercise scope.
@@ -28,6 +26,10 @@ flowchart LR
 
 ### T1. Identify the NTP version
 
+Read the UDP state and version field separately. The source's v4 finding describes the protocol while the version column or metadata may identify the implementation.
+
+![INE lab overview](images/lab-overview.png)
+
 ```bash
 nmap -sU -sV -p 123 LAB_HOST
 ```
@@ -35,6 +37,8 @@ nmap -sU -sV -p 123 LAB_HOST
 The PDF reports **NTPv4** on **UDP 123**. This result identifies the protocol version.
 
 ### T2. Read the server clock with ntpq
+
+Query association 0 for the clock variable and record the response time and time zone used for interpreting it. A control-query restriction can prevent this lookup.
 
 ```bash
 ntpq -c "rv 0 clock" LAB_HOST
@@ -44,6 +48,8 @@ Association `0` selects system variables. The `clock` variable reports the serve
 
 ### T3. Query time with ntpdate
 
+Use query mode to read the remote time and report offset without changing the analyst clock. Compare results captured close together to reduce apparent drift.
+
 ```bash
 ntpdate -q LAB_HOST
 ```
@@ -52,6 +58,8 @@ The `-q` flag queries the server without changing the local clock. Inspect the r
 
 ### T4. Identify the reported kernel
 
+Record the kernel string as server-reported metadata. Compare it against the host inventory if administrative access is available.
+
 ```bash
 nmap -sU -p 123 --script ntp-info LAB_HOST
 ```
@@ -59,6 +67,8 @@ nmap -sU -p 123 --script ntp-info LAB_HOST
 The server reports **Linux/4.15.0-32-generic** in the source walkthrough.
 
 ### T5. Count the pool servers
+
+Review the peer output at a single point in time and count the applicable associations. Capture the rows supporting the reported total of five.
 
 ```bash
 ntpq -c lpeers LAB_HOST

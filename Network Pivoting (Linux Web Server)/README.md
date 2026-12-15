@@ -10,8 +10,6 @@ Trace the reported compromise of a Linux web application and the resulting expos
 
 The lab provides a Kali desktop and a web host at `demo.ine.local`. The solution describes a separate MySQL server reached through the web host.
 
-![INE lab environment and tools](images/lab-tasks.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -29,13 +27,21 @@ The supplied solution used Nmap for service inventory, curl for web application 
 
 ### T1. Identify exposed services
 
+Inventory the public-facing service from the lab client and record the time and network boundary. This is the baseline for later host-to-host traffic.
+
+![INE lab environment and tools](images/lab-tasks.png)
+
 The solution reports **Apache 2.4.18** on TCP **80**, serving **CMS Made Simple 2.2.9.1**. It also reports a Finger service on TCP **79** that exposed account information. Verify the recorded software versions against the installed packages and review why each service was reachable.
 
 ### T2. Review the web host's access
 
+Compare incoming web requests with processes running under the web service account. Track the earliest unexpected process or outbound connection when telemetry exists.
+
 The notes report application compromise in the `www-data` context. The application configuration, `config.php`, exposed database credentials. The host had two network adapters on different subnets. Review the web service account's access to configuration files and compare its permitted network connections with the observed traffic.
 
 ### T3. Correlate database and host activity
+
+Match database connection times, source addresses, and accounts with the web-host timeline. Record whether the data shows a successful login or only a connection attempt.
 
 The second host exposed MySQL on TCP **3306**. The solution reports database access followed by command execution associated with a MySQL user-defined function. Review database authentication and administrative statements alongside file creation and process activity on the database host.
 

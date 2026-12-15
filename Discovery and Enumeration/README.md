@@ -14,11 +14,15 @@ Inventory HTTP, FTP, and printer services across three INE lab hosts, then compa
 | `demo2.ine.local` | FTP and HTTP |
 | `demo3.ine.local` | Raw printing with PJL on TCP 9100 |
 
-![INE lab topology](images/lab-topology.png)
-
 ## Investigation Walkthrough
 
 ### 1. Inventory listeners
+
+Start with the topology and record host, port, and service from the targeted scan. Interpret TCP 9100 as the raw printer listener. Telnet was the client mentioned in the source.
+
+![INE lab tasks](images/lab-tasks.png)
+
+![INE lab topology](images/lab-topology.png)
 
 ```bash
 nmap -sV -p 21,80,9100 demo1.ine.local demo2.ine.local demo3.ine.local
@@ -28,6 +32,8 @@ The third host accepts printer traffic on TCP 9100. The source uses a Telnet cli
 
 ### 2. Inspect HTTP resources and method policy
 
+Read the status line and Allow header for the root request. Compare path-specific methods with the approved web configuration, especially where upload storage and script execution overlap.
+
 ```bash
 curl -i -X OPTIONS http://demo1.ine.local/
 ```
@@ -36,9 +42,13 @@ The source reports `GET`, `HEAD`, and `OPTIONS` at the site root. Method policy 
 
 ### 3. Compare FTP and HTTP permissions
 
+Record separately whether the FTP identity could list the webroot and read the flagged file. Compare the HTTP response with the web server identity and permissions to account for the difference.
+
 The second host accepted anonymous FTP access. The walkthrough could list the webroot flag via FTP, but the FTP identity could not read it. The same file was served over HTTP. Review both service accounts and their access to shared directories when assessing exposure.
 
 ### 4. Review printer macro and job exposure
+
+Use printer inventory and authorized spool records to distinguish a retained macro from a retained job. Label each evidence item with its source even when the published flag values coincide.
 
 The lab printer is a PJL honeypot. The source reports flags in stored macros and print jobs. For an authorized assessment, use print-server inventory and spool records to identify which clients can reach the printer and which jobs remain stored.
 
@@ -53,8 +63,6 @@ The lab printer is a PJL honeypot. The source reports flags in stored macros and
 | 5 | Print job | `8665fe0507054ad31cb5d00b98b975dc` |
 
 The supplied solution reports the same value for Flags 1 and 5.
-
-![INE lab tasks](images/lab-tasks.png)
 
 ## Explain the results by service
 

@@ -10,8 +10,6 @@ Review the configuration, network, and system information that automated invento
 
 The lab provides a Kali desktop and a Linux host at `demo.ine.local`. The supplied notes report an HTTP service on TCP port 80.
 
-![INE lab environment and tools](images/lab-tasks.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -31,9 +29,15 @@ flowchart LR
 
 ### T1. Record the service finding
 
+Start the inventory with the service name and port from the source. Capture the banner and client vantage point so it can be matched to the Linux host inventory later.
+
+![INE lab environment and tools](images/lab-tasks.png)
+
 The notes report that the host was reachable and that Nmap found a web server on port 80. They identify Shellshock as the weakness in the lab scenario. Record service exposure separately from evidence of what ran on the host.
 
 ### T2. Review the collected inventory
+
+From an authorized console, record hostname, user identity, and visible listeners before comparing the module output. A different account may see a different set of processes or sockets.
 
 | Category | Evidence reported in the notes |
 | --- | --- |
@@ -44,6 +48,8 @@ The notes report that the host was reachable and that Nmap found a web server on
 The supplied notes describe the report fields without listing the actual distribution or kernel version.
 
 ### T3. Compare the LinEnum output
+
+Compare the LinEnum headings against manual checks such as ps for processes and ss for sockets. Record which rows agree and which were unavailable due to permissions.
 
 Compare the terminal output with the individual inventories. Group repeated observations by category and record any extra fields separately. Check whether a missing field reflects a permission limit or a difference in what each tool collected.
 

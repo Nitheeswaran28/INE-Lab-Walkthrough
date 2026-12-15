@@ -10,8 +10,6 @@ Trace an HTTP download from a Kali web server to a Linux endpoint. Review how se
 
 The exercise provides a Kali desktop and a Linux host at `demo.ine.local`. The solution reports Samba on TCP 445 on the Linux host and a separate HTTP server on Kali.
 
-![INE lab environment and tools](images/lab-tasks.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -31,13 +29,21 @@ flowchart LR
 
 ### T1. Record the Samba finding
 
+Record the source's Samba observation on TCP 445 and the scanner's vantage point. Keep service exposure separate from the reported file transfer.
+
+![INE lab environment and tools](images/lab-tasks.png)
+
 The solution reports that the host was reachable and exposed Samba on TCP 445. Record the exposed service and check installed package details if you need to verify the reported vulnerability.
 
 ### T2. Trace the reported download
 
+Use the HTTP server log and destination file metadata to correlate when the recorded transfer occurred. Match the client and request path before attributing the file.
+
 The [source notes](lab-source.md) report that Wget on Linux retrieved `php-backdoor.php` from a Kali-hosted HTTP server. The request traveled from Linux to Kali. The file data traveled back in the HTTP response.
 
 ### T3. Identify evidence to verify
+
+Compare the destination file timestamp and process activity. A file write supports transfer; an execution record would be needed to establish launch.
 
 | Evidence | What to check |
 | --- | --- |

@@ -25,6 +25,10 @@ flowchart LR
 
 ### T1. Find the branch README
 
+Check working-copy status and confirm the branch URL before changing the README. Record the revision you started from.
+
+![INE lab objective](images/lab-objective.png)
+
 From the working-copy root, enter the branches directory and confirm the branch contents.
 
 ```bash
@@ -33,6 +37,8 @@ ls experimental-features/
 ```
 
 ### T2. Edit and commit the file
+
+Review the README diff, then commit that path with a descriptive message. Capture the revision returned by the repository.
 
 ```bash
 vim experimental-features/README.md
@@ -46,6 +52,8 @@ svn commit experimental-features/README.md -m "Updated README file"
 ```
 
 ### T3. Verify the server-side revision
+
+Use the repository log and a revision-specific diff to confirm the branch path, author, message, and contents now stored on the server.
 
 The PDF reports that a fresh checkout returned revision **29**. To reproduce the fresh-checkout check, use a separate working-copy directory so the original remains available. From the `codebase` root, review the history and compare the README at the two revisions.
 

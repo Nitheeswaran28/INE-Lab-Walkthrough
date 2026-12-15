@@ -10,8 +10,6 @@ Investigate an SVN repository root published under an Apache webroot. Compare th
 
 The lab provides Kali and an Apache host. The PDF identifies `portal-code` as the exposed repository root. The checks below assume an authorized local evidence copy.
 
-![INE lab questions](images/lab-questions.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -29,13 +27,21 @@ The PDF uses Firefox and Nikto to identify web exposure. Subversion and SQLite p
 
 ### T1. Identify what Apache exposed
 
+Compare the webroot layout with the repository layout to determine which SVN artifacts were reachable. Record the publish path and server configuration evidence.
+
+![INE lab questions](images/lab-questions.png)
+
 The PDF reports that `robots.txt` named the repository directory and that Apache allowed directory listing. The repository root included server configuration and a password file containing five account entries, including `john`.
 
 ### T2. Compare SVN and HTTP access
 
+Assess anonymous SVN access against the server's SVN configuration. Then check the HTTP publication separately because webroot access follows its own authorization rules.
+
 The local configuration reported `anon-access = none`, so anonymous access through svnserve was disabled. Apache separately served repository files. For a defensive review, verify both sets of access controls.
 
 ### T3. Review the working-copy history
+
+Record the reported current revision and associate each flag or database observation with the source artifact. Mask password values in the investigation copy.
 
 From an authorized local working copy, inspect the revision log and changed paths.
 

@@ -4,8 +4,6 @@
 
 Review DNS enumeration output for `witrap.com`. Identify wildcard responses and count the distinct IPv4 addresses associated with the returned aliases.
 
-![INE lab overview and scope](images/lab-overview.png)
-
 ## 2. Lab Environment
 
 The INE screenshot provides a Kali workstation and separate lab DNS and web roles. The PDF's example reports DNS on port 53. Use the addresses assigned to your instance, since the PDF and task screen use different example layouts.
@@ -29,6 +27,10 @@ flowchart LR
 
 ### T1. Check the lab resolver
 
+Use the assigned nameserver explicitly. Compare an NS or SOA response with the answer from the system resolver so the lab zone and resolver are clear.
+
+![INE lab overview and scope](images/lab-overview.png)
+
 ```bash
 ip a
 cat /etc/resolv.conf
@@ -38,9 +40,13 @@ Identify the Kali interface and configured resolver. The PDF's reverse lookup li
 
 ### T2. Recognize wildcard responses
 
+Query several invented labels at the same depth as the names being assessed. Record each full answer and look for repeated address sets or aliases.
+
 The PDF reports that multiple random-looking subdomains returned aliases. Compare answers for unexpected names with the known names in the lab zone. A wildcard answer can make a queried name resolve even when it has no explicit record.
 
 ### T3. Review the saved results
+
+Group the saved responses by distinct IP and retain the names that produced each one. Flag answers shared with the wildcard baseline and leave unresolved queries separate.
 
 The PDF saves dnsenum output as `output.txt`. Inspect the alias rows and their nearby address rows.
 

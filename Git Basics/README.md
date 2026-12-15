@@ -27,6 +27,8 @@ flowchart LR
 
 ### T1. Find the Git metadata
 
+Run git status in the provided codebase and use git rev-parse --show-toplevel to confirm which directory is the working tree. Compare it with the location of Git metadata.
+
 ```bash
 cd codebase
 ls -al
@@ -35,6 +37,8 @@ ls -al
 Look for the `.git` directory, which stores Git metadata for the project.
 
 ### T2. Identify the active branch
+
+Use git symbolic-ref --short HEAD to read the branch when HEAD is symbolic. Compare it with git rev-parse HEAD to see the branch name and checked-out commit as separate values.
 
 ```bash
 git branch
@@ -45,6 +49,8 @@ cat .git/HEAD
 The PDF reports four local branches: `feature-request`, `master`, `refactoring`, and `testing`. The initial branch is `feature-request`. Look for the asterisk in the branch list and confirm the branch in the status output.
 
 ### T3. Inspect history and detached HEAD
+
+Capture the starting branch before inspecting another revision. Compare status before and after the checkout and return to the recorded branch when done.
 
 ```bash
 git log
@@ -64,6 +70,8 @@ git checkout master
 The direct checkout puts HEAD at the specified commit. Check the status before returning to `master`.
 
 ### T4. Inspect remotes
+
+Use git remote -v to compare fetch and push destinations. If the repository has no configured remote, record that finding without adding one for this inspection.
 
 ```bash
 git remote

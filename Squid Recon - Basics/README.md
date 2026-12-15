@@ -27,6 +27,8 @@ flowchart LR
 
 ### T1. Identify the Squid version
 
+Record the TCP port and version from the specific proxy listener. Keep that product fingerprint separate from headers returned by the origin.
+
 ```bash
 nmap -sV -p 3128 LAB_HOST
 ```
@@ -34,6 +36,8 @@ nmap -sV -p 3128 LAB_HOST
 The PDF reports **Squid 3.5.12** on **TCP 3128**.
 
 ### T2. Determine whether authentication was required
+
+On the approved origin request, record whether the proxy challenged the client and which HTTP status was returned. Check the proxy log for the authentication decision.
 
 The PDF answers **yes** to the lab's open-authentication question. The documented request was accepted without proxy credentials. Access rules can differ by destination or client, so this observation applies to the tested request.
 
@@ -45,9 +49,13 @@ curl -i --proxy http://LAB_HOST:3128 http://APPROVED_TEST_ORIGIN/
 
 ### T3. Identify the local Apache listener
 
+With host access, compare Apache's listener and port with the proxy destination in the reported event. Check the bound address as well as TCP 1337.
+
 The PDF reports Apache on **TCP 1337** on the proxy host. With administrative access, verify the listening address and port against the host's socket inventory or Apache configuration.
 
 ### T4. Record the flag
+
+Record the flag as the supplied solution's result and associate it with the local Apache response. In an investigation, correlate proxy and origin records by timestamp and destination.
 
 The PDF reports that the proxy forwarded the request to the local Apache service and the response contained the flag.
 

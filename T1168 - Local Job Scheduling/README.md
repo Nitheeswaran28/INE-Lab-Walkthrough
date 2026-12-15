@@ -14,6 +14,8 @@ INE provides a Kali GUI and a Linux host at `demo.ine.local`. The supplied solut
 
 ### 1. Establish the baseline
 
+From an authorized shell, capture the current task list, current-user cron entries, and listening sockets before interpreting the reported change.
+
 The source reports that SSH was reachable and cron was running before the trigger. From an authorized session, review the process tree, the current user's scheduled jobs, and listening TCP sockets.
 
 ```bash
@@ -26,11 +28,17 @@ For a system-wide investigation, use an authorized administrator session to insp
 
 ### 2. Correlate the job with the listener
 
+Compare the scheduled job's owner and interval with the Python process start time, working directory, and TCP 8000 listener. Use HTTP records where available to identify the files actually requested.
+
+![INE lab objective](images/lab-scheduling-objective.png)
+
 The source describes a user-owned cron entry that started a Python HTTP server serving the user's home directory. After SSH restarted, the source observed TCP port **8000** and retrieved the newly created flag over HTTP.
 
 Compare the cron entry and scheduler logs with the Python process, the TCP listener, and any HTTP access records. Record the job owner, process working directory, and affected files to establish the scope of exposure.
 
 ### 3. Verify remediation
+
+After approved cleanup, verify that both the scheduled entry and its listener are gone. Repeat the listener check after the job's next scheduled interval.
 
 Preserve the scheduled entry and relevant logs before removing the unauthorized job and stopping its process through an approved response procedure. Check that the listener is gone and remains absent after the job's next scheduled interval. Review what files were served and whether any exposed credentials need rotation.
 
@@ -52,4 +60,4 @@ Check the job owner and HTTP process owner independently. A similarly named Pyth
 
 ## Source Notes
 
-Based on the supplied INE walkthrough and screenshots. The lab entry uses read-only inspection commands and records the reported outcome. It omits the cron installation instructions and the task screenshot containing the initial lab password.
+Based on the supplied INE walkthrough and screenshots. The lab entry uses read-only inspection commands and records the reported outcome. The task screenshot is cropped to the objective. The cron installation instructions were omitted.

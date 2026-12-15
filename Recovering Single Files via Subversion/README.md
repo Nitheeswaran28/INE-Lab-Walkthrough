@@ -10,8 +10,6 @@ Inspect an exposed Subversion working copy and identify which project files the 
 
 The INE exercise provides Kali and an Apache server on TCP 80. The PDF reports that Apache exposed SVN working-copy files. The checks below use an authorized local copy of `wc.db`.
 
-![INE lab questions](images/lab-questions.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -29,9 +27,15 @@ The PDF uses Nmap and SVN scanners to identify the exposure. SQLite reads the co
 
 ### T1. Record the working-copy exposure
 
+On an authorized copy, locate the deployed working-copy metadata and record the web location where exposure was reported. Keep that deployment location distinct from the SVN origin.
+
 The PDF reports that Apache served SVN metadata, including `wc.db`. Review deployment contents and access logs to determine what the server made available.
 
 ### T2. Identify the repository root
+
+Use the collected repository-root field to identify the referenced domain. Note which metadata record supplied it and associate it with the relevant working copy.
+
+![INE lab questions](images/lab-questions.png)
 
 Open the local metadata copy and inspect the repository table.
 
@@ -46,6 +50,8 @@ SELECT root FROM REPOSITORY;
 The PDF identifies the repository root domain as **`svn.evilcorp.com`**.
 
 ### T3. Identify the affected files
+
+Map each reported finding to an affected path or application database artifact and note the revision when present. Inspect collected databases in read-only mode.
 
 ```sql
 SELECT local_relpath, checksum FROM NODES;

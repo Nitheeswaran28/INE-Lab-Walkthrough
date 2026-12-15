@@ -10,8 +10,6 @@ Review the running processes on a Linux lab host and inspect cron configuration 
 
 The lab provides a Kali desktop and a Linux host at `demo.ine.local`. The supplied solution reports **vsftpd 2.3.4** on TCP port **21**.
 
-![INE lab environment and tools](images/lab-tasks.png)
-
 ## 3. Workflow Diagram
 
 ```mermaid
@@ -31,6 +29,10 @@ flowchart LR
 
 ### T1. Record the FTP service
 
+Use the service result to identify the FTP daemon and its port. Record where the scan was run and label the version as a banner observation.
+
+![INE lab environment and tools](images/lab-tasks.png)
+
 From Kali, the solution uses Nmap service detection against the assigned lab host.
 
 ```bash
@@ -41,9 +43,13 @@ The scan reports FTP on TCP 21 with the version label `vsftpd 2.3.4`. The soluti
 
 ### T2. Review running processes
 
+On the authorized Linux console, compare process name, user, PID, and parent PID. Use process start time when matching a process across multiple snapshots.
+
 The supplied process listing shows running processes and their process IDs (PIDs). Find `vsftpd` by name and record the PID shown in your session. The notes do not give a fixed PID.
 
 ### T3. Inspect cron-related paths on Kali
+
+Record the host before listing cron directories. The note's directory listing came from Kali, so it documents the analyst machine. Compare scheduled jobs against execution logs before claiming they ran.
 
 The solution reports that the Linux target lacked `crontab`, so it demonstrates a directory listing on **Kali**.
 

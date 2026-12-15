@@ -4,8 +4,6 @@
 
 Investigate a DNS server that accepted updates from unauthorized clients. Compare read-only DNS answers before and after the changes reported in the lab.
 
-![INE lab overview](images/lab-overview.png)
-
 ## 2. Lab Environment
 
 The lab provides a Kali workstation and a DNS server at `192.X.Y.3`. The exercise uses the lab copy of `witrap.com`. Use the assigned lab resolver for the checks below.
@@ -26,6 +24,10 @@ flowchart LR
 
 ### T1. Establish the baseline
 
+Query the authoritative lab server for both A and TXT before the approved change. Record the server, owner name, TTL, and answer to make the comparison reproducible.
+
+![INE lab overview](images/lab-overview.png)
+
 The PDF reports port 53 open and shows these read-only queries.
 
 ```bash
@@ -37,9 +39,13 @@ Record the answer, TTL, resolver, and time so you can compare them with later re
 
 ### T2. Review the A and TXT changes
 
+Check the resulting A answer against the approved IPv4 address and compare the TXT answer independently. A recursive resolver can continue serving cached values until the TTL expires.
+
 The solution reports that the zone's A record was redirected to the Kali address and that its TXT content was replaced. Check the authoritative answers and update logs to determine which change the server accepted and when.
 
 ### T3. Review the subdomain and prerequisite behavior
+
+For the subdomain, compare the record state before and after each administrative operation. If a prerequisite fails, record the response code and query the authoritative server again before interpreting the result.
 
 The solution reports creation, modification, and deletion of a subdomain A record. It also shows an update rejected after its record-existence prerequisite failed. In the creation example, the PDF's command and narrative use different subdomain names. Verify the queried name against the update logs or zone history before treating the creation as confirmed.
 
