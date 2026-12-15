@@ -10,7 +10,9 @@ Prepare FG1 for centralized policy management, map its local zones to FortiManag
 
 Wait for the lab's initial reset and boot to finish. Sign in with the lab-provided setup details and set the hostname to **FG1**. Use the supplied topology to configure the interface addresses. Add `port2` to **INSIDE**, add `port3` to **OUTSIDE**, and configure a default route via R1's address on the outside subnet. Verify that FG1 can reach R1 and FortiManager before installing policy.
 
-[Shared FortiGate interface frame](../Configuring%20Antivirus/images/fortigate-interfaces.png)
+Use the physical interface names as the starting point for the zone mapping. Apply the port assignments from the lab topology and confirm both mappings in FortiManager.
+
+![FortiGate interface inventory at 05:15](../Configuring%20Antivirus/images/fortigate-interfaces.png)
 
 ## 2. Map the zones
 

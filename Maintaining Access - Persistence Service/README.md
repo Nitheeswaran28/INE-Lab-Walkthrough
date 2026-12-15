@@ -24,6 +24,10 @@ The walkthrough identifies Rejetto HTTP File Server 2.3 on TCP 80. Record the se
 
 ![Port inventory from the lab recording](images/video-port-inventory.png)
 
+The early scan shows TCP 80 alongside Windows RPC, SMB-related listeners, and TCP 3389. The recording then starts a separate service-version check on TCP 80. Use the first output to identify the listener and the follow-up fingerprint to identify HFS.
+
+![Initial TCP scan at 00:45](images/video-initial-listeners-0045.png)
+
 ### Review the service installation
 
 The source reports initial administrator access followed by installation of a Windows service pointing to an unauthorized executable. On a Windows system under investigation, inventory service names, start modes, service accounts, and executable paths.
@@ -38,6 +42,8 @@ Compare the inventory with the approved baseline. Review Service Control Manager
 ### Correlate activity after reboot
 
 The source reports a new privileged session after reboot. Compare reboot and service-start timestamps with process creation and outbound connection records. The source uses TCP 4444 for the callback. Correlate the destination and owning process as well as the port.
+
+The late recording shows a session close around the reboot and another session appearing afterward. Treat those timestamps as session observations. Correlate them with the reboot, service-start, and process records before attributing the connection to a particular service.
 
 ### Verify containment
 

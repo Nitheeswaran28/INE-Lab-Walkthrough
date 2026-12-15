@@ -10,7 +10,9 @@ Apply FortiGate antivirus inspection to outgoing HTTP and email traffic. Block d
 
 Wait for the initial reset and boot to finish. Open the FortiGate GUI using the lab-provided access details and set the hostname to **FG1**. Confirm which interfaces carry client and internet traffic.
 
-![FortiGate interface inventory from the setup recording](images/fortigate-interfaces.png)
+Use the interface inventory to identify the client-facing and upstream sides before attaching the antivirus profile. The interface page provides setup evidence. The profile settings and test cases below are based on the task materials.
+
+![FortiGate interface inventory at 05:15](images/fortigate-interfaces.png)
 
 ## 2. Configure the antivirus profile
 

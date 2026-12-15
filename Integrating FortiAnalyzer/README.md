@@ -10,7 +10,9 @@ Configure FG1 directly to forward logs to the lab FortiAnalyzer in real time whi
 
 Wait for the initial reset and boot to finish, sign in with the lab access details, and set the hostname to **FG1**. Identify the FortiAnalyzer management address from the lab topology. Use the Analyzer address rather than the FortiManager address.
 
-[Shared FortiGate interface frame](../Configuring%20Antivirus/images/fortigate-interfaces.png)
+Identify FG1's management path before entering the collector address. The setup frame does not show an Analyzer registration or received log event.
+
+![FortiGate interface inventory at 05:15](../Configuring%20Antivirus/images/fortigate-interfaces.png)
 
 ## 2. Configure log forwarding on FG1
 

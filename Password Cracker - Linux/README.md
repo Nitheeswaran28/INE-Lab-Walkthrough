@@ -36,6 +36,10 @@ The supplied recording shows the FTP service result at **00:20**. The address in
 
 ![Nmap output from the recording showing ProFTPD 1.3.3c on TCP 21](images/video-ftp-service-0020.png)
 
+The recording checks the Kali interface addresses before starting the FTP scan. Record the lab-facing interface and distinguish its client address from the server address shown in the subsequent service result.
+
+![Kali interface inventory at 00:15](images/video-client-addresses-0015.png)
+
 ### T2. Review the reported credential exposure
 
 The solution reports that the FTP compromise was followed by collection of Linux account hashes. Correlate FTP requests with any available process execution and file-access records to assess how far the activity reached.

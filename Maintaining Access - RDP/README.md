@@ -30,6 +30,10 @@ Nmap supplied the service fingerprint. Metasploit was used in the simulation. Fr
 
 The solution reports a reachable Windows host with BadBlue 2.7 on TCP 80, followed by access under an administrator account. Review web requests and endpoint process records to verify the initial activity.
 
+The initial scan lists TCP 80, 135, 139, and 445. TCP 3389 is absent from this output. Compare that baseline with the later desktop evidence and corroborate any change with RDP configuration and logon records.
+
+![Initial port inventory at 00:35](images/video-initial-listeners-0035.png)
+
 ### T2. Review changes to remote access
 
 The notes report that RDP was enabled and a new account, `alice`, was added to **Remote Desktop Users** and **Administrators**. They also report that the account was hidden from the Windows sign-in screen. Compare local account creation, group membership, and Remote Desktop settings with the approved baseline.

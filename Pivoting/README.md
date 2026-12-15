@@ -35,6 +35,10 @@ At **01:08**, the recording shows TCP 80 open on the first Windows host, with th
 
 The notes report that the first host was compromised, then provided access to TCP 80 on the second host. Review connection records from the first host to the second. A failed ping alone does not establish that every direct connection was blocked.
 
+From Kali, the first host returns replies and the second times out. Record which machine sent the probes so the later second-host finding can be attributed to the correct network vantage point.
+
+![ICMP results for both hosts at 00:45](images/video-initial-reachability-0045.png)
+
 ### T3. Record the second service and outcome
 
 The notes report **BadBlue HTTPd 2.7** on the second host. The solution describes subsequent compromise and flag retrieval. Record the second host separately and correlate its web requests with endpoint process records.

@@ -10,7 +10,9 @@ Configure a Windows FortiClient to connect to FG1 using SSL VPN tunnel mode. Aut
 
 Wait for the lab appliance to finish its initial reset and boot. Sign in with the lab-provided setup details and set the hostname to **FG1**. Identify the outside interface facing the Windows client and the inside interface that routes to `10.1.12.0/24`. The shared setup recording shows the interface inventory around 05:15.
 
-[FortiGate interface frame](../Configuring%20Antivirus/images/fortigate-interfaces.png)
+Identify the interface facing the Windows client separately from the interface that routes to the protected network. The SSL VPN portal and FortiClient steps come from the task materials.
+
+![FortiGate interface inventory at 05:15](../Configuring%20Antivirus/images/fortigate-interfaces.png)
 
 Use the lab firmware that supports SSL VPN tunnel mode. FortiOS 7.6.3 and later removed this mode. [FortiClient SSL VPN configuration](https://docs.fortinet.com/document/forticlient/7.4.5/administration-guide/205286/configuring-ssl-vpn-connections)
 

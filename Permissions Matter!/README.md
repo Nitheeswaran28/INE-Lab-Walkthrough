@@ -34,6 +34,10 @@ The lab uses this read-only search to locate paths writable by users in the **ot
 find / -not -type l -perm -o+w
 ```
 
+The discovery output interleaves paths under /proc, access errors, and the persistent path /etc/shadow. Separate traversal errors from matches, then inspect the mode and owner of /etc/shadow in the next step.
+
+![Writable-path output at 00:15](images/video-writable-file-inventory-0015.png)
+
 ### T2. Verify the authentication file's permissions
 
 ```bash

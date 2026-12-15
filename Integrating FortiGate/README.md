@@ -10,7 +10,9 @@ Discover and authorize FG1 in FortiManager, then import its existing policies an
 
 Wait for the lab's initial reset and boot to finish. Sign in with the lab-provided setup details and set the hostname to **FG1**. Record the management IP, serial number, and FortiOS version so you can confirm the wizard discovers the correct device.
 
-[Shared FortiGate interface frame](../Configuring%20Antivirus/images/fortigate-interfaces.png)
+Use the interface view to confirm the management interface and its address, then verify FG1's identity in Discover Device. The shared recording ends during setup. The wizard and import steps come from the lab task.
+
+![FortiGate interface inventory at 05:15](../Configuring%20Antivirus/images/fortigate-interfaces.png)
 
 ## 2. Discover and authorize the firewall
 

@@ -30,6 +30,10 @@ flowchart LR
 
 The notes report that the host was reachable and that the scan identified an open SSH service. Record the host, account, and time window for correlation with authentication logs.
 
+The recording first inventories the client addresses, then shows a regular interactive SSH login before the connection interruption. Record the client address and account so the later events can be compared with the same baseline.
+
+![Kali interface output at 00:15](images/video-client-addresses-0015.png)
+
 ### T2. Compare the two access events
 
 The solution reports that a password change and SSH restart terminated the existing session. A later login using public-key authentication succeeded for the same account. Check authentication logs for the method, account, timestamp, source address, and key fingerprint where available.

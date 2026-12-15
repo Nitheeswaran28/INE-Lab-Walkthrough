@@ -10,7 +10,9 @@ Require members of the FortiGate `USERS` group to authenticate through a captive
 
 Wait for the initial lab reset and boot to finish. Sign in with the lab-provided setup details, set the hostname to **FG1**, and identify the inside and outside interfaces. The shared setup recording shows the interface inventory around 05:15.
 
-[FortiGate interface frame](../Configuring%20Antivirus/images/fortigate-interfaces.png)
+Identify the client-facing and upstream interfaces in the setup view before creating the DNS and web rules. The captive portal and group membership settings come from the lab task.
+
+![FortiGate interface inventory at 05:15](../Configuring%20Antivirus/images/fortigate-interfaces.png)
 
 ## 2. Create the local account and group
 

@@ -34,6 +34,10 @@ find / -user root -perm -4000 -exec ls -ldb {} \;
 
 Compare the output with the host baseline. The supplied notes report no anomaly in this inventory.
 
+The initial inventory includes familiar account-management binaries and sudo. Record the owner and mode of any unfamiliar program, then compare it with the package baseline. The recording moves to sudo policy because the inventory did not identify the lab's finding.
+
+![Root-owned setuid inventory at 00:15](images/video-setuid-inventory-0015.png)
+
 ### T2. Inspect the sudo policy
 
 ```bash

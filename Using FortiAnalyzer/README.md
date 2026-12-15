@@ -12,7 +12,9 @@ Add FG1 to the `CENTRAL` device group, configure log retention and rollover, and
 2. In FortiGate **Log & Report > Log Settings**, enable forwarding to the lab FortiAnalyzer and enter its management address. Enable allowed-traffic logging on the outbound firewall policy used by KaliPC.
 3. In FortiAnalyzer **Device Manager**, select the ADOM that contains FG1 and authorize the device if it is pending. Create or open the `CENTRAL` device group and add FG1. Confirm the group membership and that FG1 is sending logs.
 
-[Shared FortiGate setup frame](../Configuring%20Antivirus/images/fortigate-interfaces.png)
+The frame establishes where to inspect FG1's interfaces. Use the separate Analyzer topology for the collector address and verify incoming logs in Analyzer.
+
+![FortiGate interface inventory at 05:15](../Configuring%20Antivirus/images/fortigate-interfaces.png)
 
 ## 2. Configure file retention and rollover
 
